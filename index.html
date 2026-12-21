@@ -1,0 +1,1304 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2E5E4E">
+<meta name="description" content="تحدي التحرر الرقمي — 15 يومًا لتستعيد انتباهك ووقتك، وتتعلم كيف تستخدم هاتفك باختيارك.">
+<title>تحدي التحرر الرقمي | 15 يومًا لاستعادة انتباهك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --cream:#F7F4EE; --cream-2:#EFEADC;
+  --green:#2E5E4E; --green-d:#214538;
+  --gold:#C89B3C; --gold-l:#E6C36F;
+  --ink:#2B2B2B; --muted:#5d655f;
+  --white:#fff;--red:#C00000; --line:rgba(46,94,78,.15);
+  --shadow:0 24px 70px rgba(43,43,43,.12);
+  --radius:28px;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23F7F4EE' d='M0 0h1440v22c-180 36-360 38-540 14S540 4 360 16 90 44 0 34z'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px;width:100%;overflow-x:hidden}
+body{
+  font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:linear-gradient(180deg,#F7F4EE 0%,#F3EFE4 100%);
+  color:var(--ink); line-height:1.9; font-size:18px;
+  width:100%; max-width:100%; overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* ---------- ambient background + progress ---------- */
+.progress{position:fixed;top:0;right:0;left:0;height:4px;z-index:9999;background:linear-gradient(90deg,var(--gold),var(--gold-l));transform:scaleX(0);transform-origin:right;box-shadow:0 0 16px rgba(200,155,60,.55)}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;border-radius:50%;will-change:transform}
+.ambient i:nth-child(1){width:70vmax;height:70vmax;top:-25vmax;left:-20vmax;background:radial-gradient(closest-side,rgba(200,155,60,.15),transparent);animation:drift1 38s ease-in-out infinite alternate}
+.ambient i:nth-child(2){width:65vmax;height:65vmax;bottom:-25vmax;right:-20vmax;background:radial-gradient(closest-side,rgba(46,94,78,.13),transparent);animation:drift2 44s ease-in-out infinite alternate}
+.ambient i:nth-child(3){width:45vmax;height:45vmax;top:35vh;left:30vw;background:radial-gradient(closest-side,rgba(230,195,111,.10),transparent);animation:drift1 52s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate3d(12vmax,9vmax,0) scale(1.15)}}
+@keyframes drift2{to{transform:translate3d(-10vmax,-8vmax,0) scale(1.1)}}
+
+/* ---------- layout ---------- */
+.container{width:min(1120px,calc(100% - 32px));margin:auto;min-width:0}
+.section{padding:110px 0;position:relative;overflow:hidden;isolation:isolate}
+.section>.container{position:relative;z-index:2}
+.section.dark{background:linear-gradient(160deg,#2E5E4E 0%,#27513F 55%,#214538 100%);color:var(--cream)}
+
+/* organic shapes (paused until the section is on screen) */
+.section::before,.section::after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:62% 38% 55% 45%/48% 58% 42% 52%;animation:morph 24s ease-in-out infinite alternate;animation-play-state:paused}
+.section::before{width:460px;height:460px;top:-150px;inset-inline-end:-160px;background:rgba(200,155,60,.09)}
+.section::after{width:380px;height:380px;bottom:-140px;inset-inline-start:-130px;background:rgba(46,94,78,.07);animation-duration:30s;animation-direction:alternate-reverse}
+.section.dark::before{background:rgba(230,195,111,.09)}
+.section.dark::after{background:rgba(247,244,238,.05)}
+.section.in-view::before,.section.in-view::after,.hero.in-view::before{animation-play-state:running}
+@keyframes morph{
+  0%{border-radius:62% 38% 55% 45%/48% 58% 42% 52%;transform:translate3d(0,0,0) rotate(0)}
+  100%{border-radius:38% 62% 45% 55%/58% 42% 58% 42%;transform:translate3d(22px,16px,0) rotate(20deg)}
+}
+.wave{position:absolute;left:0;right:0;height:56px;background:var(--wave) center/100% 100% no-repeat;z-index:1;pointer-events:none}
+.wave.top{top:-1px}
+.wave.bottom{bottom:-1px;transform:scaleY(-1)}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1000;
+  width:min(1120px,calc(100% - 24px)); direction:ltr;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+  background:rgba(247,244,238,.84);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid rgba(46,94,78,.12);border-radius:999px;padding:7px 10px;
+  box-shadow:0 12px 40px rgba(43,43,43,.08);
+}
+.nav>*{direction:rtl;grid-row:1;align-self:center}
+.nav-logo-link{grid-column:2;justify-self:center;display:block;line-height:0}
+.nav-logo{width:120px;height:50px;object-fit:contain;display:block}
+.nav-cta{grid-column:1;justify-self:start;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:999px;background:var(--green);color:var(--cream);font-weight:800;font-size:14px;line-height:1;white-space:nowrap;transition:transform .25s,box-shadow .25s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(46,94,78,.28)}
+.section-menu{grid-column:3;justify-self:end;position:relative}
+.section-menu summary{list-style:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(247,244,238,.95);border:1px solid rgba(46,94,78,.12);box-shadow:0 7px 22px rgba(43,43,43,.09);color:var(--green)}
+.section-menu summary::-webkit-details-marker{display:none}
+.section-menu summary svg{display:block;transition:transform .3s}
+.section-menu[open] summary svg{transform:rotate(90deg)}
+.section-menu-panel{position:absolute;top:calc(100% + 12px);right:0;width:min(270px,calc(100vw - 28px));padding:9px;border-radius:20px;background:rgba(247,244,238,.97);border:1px solid rgba(46,94,78,.13);box-shadow:0 18px 50px rgba(43,43,43,.16);text-align:right;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.section-menu-panel a{display:block;padding:10px 13px;border-radius:12px;font-size:15px;font-weight:800;line-height:1.6;transition:background .2s,transform .2s}
+.section-menu-panel a:hover{background:rgba(46,94,78,.08);color:var(--green);transform:translateX(-3px)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:8px 26px;border-radius:999px;font-weight:900;border:1px solid transparent;transition:transform .3s ease,box-shadow .3s ease,background-position .6s ease;text-align:center;line-height:1.5}
+.btn-primary{background:linear-gradient(110deg,var(--green) 0%,#3A7461 50%,var(--green) 100%);background-size:220% 100%;color:var(--cream);box-shadow:0 14px 30px rgba(46,94,78,.22)}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 20px 38px rgba(46,94,78,.3);background-position:100% 0}
+.dark .btn-primary,.final .btn-primary{background:linear-gradient(110deg,var(--gold) 0%,var(--gold-l) 50%,var(--gold) 100%);background-size:220% 100%;color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.dark .btn-primary:hover,.final .btn-primary:hover{background-position:100% 0;box-shadow:0 20px 40px rgba(0,0,0,.28)}
+.section-cta{display:flex;justify-content:center;margin-top:44px}
+.section-cta .btn{min-width:250px;max-width:100%}
+
+/* ---------- headings ---------- */
+.section-head{max-width:780px;margin:0 auto 56px;text-align:center}
+.kicker{color:var(--gold);font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.25;margin-bottom:8px}
+.kicker::after{content:"";display:block;width:58px;height:3px;margin:12px auto 0;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--green),var(--gold));background-size:200% 100%;animation:slide 6s linear infinite}
+.dark .kicker::after{background:linear-gradient(90deg,var(--gold),var(--cream),var(--gold));background-size:200% 100%}
+@keyframes slide{to{background-position:-200% 0}}
+.section h2,.final h2{font-size:clamp(36px,5.2vw,62px);line-height:1.18;margin-bottom:18px;font-weight:900}
+.section-head p{color:var(--muted);font-size:19px}
+.dark .section-head p{color:rgba(247,244,238,.74)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:132px 0 70px;display:flex;align-items:center;text-align:center;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(200,155,60,.16),transparent 30%),
+    radial-gradient(circle at 90% 75%,rgba(46,94,78,.16),transparent 32%),
+    linear-gradient(180deg,#F7F4EE,#F3EFE4)}
+.hero::before{content:"";position:absolute;width:560px;height:560px;border-radius:62% 38% 55% 45%/48% 58% 42% 52%;background:rgba(46,94,78,.05);top:-240px;left:-190px;animation:morph 22s ease-in-out infinite alternate;animation-play-state:paused}
+.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(200,155,60,.28);bottom:-170px;right:-80px;pointer-events:none}
+.hero-grid{position:relative;z-index:2;width:min(900px,calc(100% - 32px));margin:auto}
+h1{font-size:clamp(50px,8vw,92px);line-height:1.05;letter-spacing:-1.5px;margin-bottom:10px;font-weight:900}
+.hero h1 span{color:var(--gold)}
+@supports (-webkit-background-clip:text) or (background-clip:text){
+  .hero h1 span{background:linear-gradient(100deg,#B6862A,#E6C36F,#C89B3C,#B6862A);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shimmer 8s ease-in-out infinite alternate}
+}
+@keyframes shimmer{to{background-position:100% 0}}
+.hero-art{position:relative;overflow:visible;isolation:isolate;min-height:190px;display:grid;place-items:center;margin:6px auto 10px}
+.phone{width:min(138px,34vw);aspect-ratio:.56;border:6px solid #66746d;border-radius:25px;background:var(--ink);position:relative;transform:rotate(7deg);box-shadow:34px 40px 70px rgba(43,43,43,.2);animation:phoneFloat 5s ease-in-out infinite}
+@keyframes phoneFloat{0%,100%{transform:rotate(7deg) translateY(0)}50%{transform:rotate(4deg) translateY(-12px)}}
+.phone::before{content:"";position:absolute;width:70px;height:17px;background:#66746d;border-radius:0 0 12px 12px;top:-8px;left:50%;transform:translateX(-50%)}
+.phone-content{position:absolute;inset:0;display:grid;place-items:center;padding:16px}
+.phone-logo{width:84%;max-width:118px;height:auto;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
+.phone-ring{position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid rgba(200,155,60,.45);animation:ring 4s ease-in-out infinite}
+@keyframes ring{50%{transform:scale(1.22);opacity:.25}}
+.hero-lead{font-size:clamp(18px,2.1vw,21px);max-width:760px;margin:0 auto 22px;color:#4d534f}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;background:rgba(46,94,78,.08);border:1px solid rgba(46,94,78,.14);border-radius:999px;color:var(--green);font-size:14px;font-weight:800;margin-bottom:14px;line-height:1.7}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;justify-content:center}
+.meta{padding:9px 16px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:14px;font-weight:800;line-height:1.6;box-shadow:0 8px 22px rgba(43,43,43,.05)}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero-divider{display:block;color:var(--gold);font-size:50px;line-height:.5;height:24px;margin:30px auto -4px;font-weight:300;opacity:.9}
+
+/* ---------- testimonials ---------- */
+.carousel-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(46,94,78,.25);background:var(--white);color:var(--green);display:inline-grid;place-items:center;flex:0 0 auto;transition:background .2s,transform .2s,opacity .2s}
+.carousel-btn:hover{background:#E9EFE9;transform:scale(1.06)}
+.carousel-btn:disabled{opacity:.35;cursor:default;transform:none}
+.dark .carousel-btn{background:rgba(247,244,238,.1);border-color:rgba(247,244,238,.28);color:var(--cream)}
+.dark .carousel-btn:hover{background:rgba(247,244,238,.2)}
+
+
+/* testimonials use the same gallery on a light background */
+.proof-gallery{margin-top:0}
+.proof-gallery .page-media{padding:0;overflow:hidden;background:#18222c;box-shadow:0 24px 50px rgba(25,45,38,.28);position:relative}
+.proof-gallery .page-media img{background:#18222c;border-radius:6px}
+.proof-gallery .page-slide figcaption{flex-direction:column;align-items:stretch;gap:6px;color:var(--ink);border-top:1px solid var(--line);font-size:16px;line-height:1.8;font-weight:700;min-height:6.2em}
+.proof-gallery .page-slide figcaption b{color:var(--gold);align-self:flex-start;font-size:14px}
+.proof-gallery .wb-progress{background:rgba(46,94,78,.18)}
+.proof-gallery .wb-progress i{background:linear-gradient(90deg,var(--green),var(--gold))}
+.proof-gallery .wb-thumbs button{background:rgba(46,94,78,.1)}
+.proof-gallery .wb-thumbs button[aria-current="true"]{border-color:var(--green)}
+.proof-note{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+
+
+/* hero trust + scarcity */
+.hero-lead b{color:var(--green);font-weight:900}
+.seats-note{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:6px 16px;border-radius:999px;background:rgba(192,0,0,.07);border:1px solid rgba(192,0,0,.18);color:#9a1b1b;font-size:15px;font-weight:800;line-height:1.6}
+.seats-dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.7s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,0,0,.45)}70%,100%{box-shadow:0 0 0 9px rgba(192,0,0,0)}}
+.hero-by{margin-top:14px;font-size:17px;font-weight:800;color:var(--green);display:flex;align-items:center;justify-content:center;gap:12px}
+.hero-by::before,.hero-by::after{content:"";width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero-by::after{transform:scaleX(-1)}
+.hero-meta{margin-top:20px}
+
+/* proof stats */
+.proof-stats{display:flex;justify-content:center;gap:16px;margin:30px auto 0;flex-wrap:wrap}
+.proof-stat{min-width:170px;padding:16px 26px;border-radius:22px;background:var(--white);border:1px solid var(--line);box-shadow:0 12px 32px rgba(43,43,43,.07);text-align:center;line-height:1.3}
+.proof-stat b{display:block;font-size:46px;font-weight:900;color:var(--green);direction:ltr}
+.proof-stat span{font-size:17px;font-weight:800;color:var(--muted)}
+
+/* guarantee + steps */
+.guarantee{display:flex;align-items:center;gap:18px;max-width:680px;margin:26px auto 0;padding:22px 26px;border-radius:24px;background:linear-gradient(135deg,#E9F0EA,#F7F4EE);border:2px solid var(--green);box-shadow:0 14px 38px rgba(46,94,78,.12)}
+.guarantee svg{flex:0 0 auto;color:var(--green)}
+.guarantee h3{font-size:22px;line-height:1.4;color:var(--green);margin-bottom:2px;font-weight:900}
+.guarantee p{font-size:18px;line-height:1.8;font-weight:700}
+.steps-box{max-width:900px;margin:44px auto 0;text-align:center}
+.steps-box h3{font-size:clamp(26px,3.4vw,36px);font-weight:900;line-height:1.3;margin-bottom:22px}
+.steps-box h3 small{display:block;color:var(--gold);font-size:.62em;margin-bottom:4px}
+.how-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s;text-align:right;margin:0;padding:0;direction:rtl}
+.how-steps li{position:relative;min-width:0;padding:22px 20px;border-radius:22px;background:var(--white);border:1px solid var(--line);box-shadow:0 12px 32px rgba(43,43,43,.06);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.how-steps .n{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--cream);font-weight:900;font-size:21px;margin-bottom:10px}
+.how-steps li b{display:block;width:auto;height:auto;border-radius:0;background:transparent;color:var(--ink);font-size:19px;font-weight:900;line-height:1.5;margin:0 0 4px;box-shadow:none}
+.how-steps li p{font-size:16px;line-height:1.8;color:#5f6862;margin:0;max-width:34ch;overflow-wrap:anywhere}
+.steps-box .seats-note{margin-top:22px}
+.group-note{margin:4px 0 18px;padding:12px 16px;border-radius:14px;background:#FBF1D6;color:#5d4410;font-size:16px;line-height:1.8;font-weight:700;text-align:right}
+@media (max-width:760px){
+  .how-steps{grid-template-columns:1fr}
+  .guarantee{flex-direction:column;text-align:center;gap:10px;padding:22px 18px}
+  .proof-stat{min-width:0;flex:1 1 140px;padding:14px 12px}
+  .proof-stat b{font-size:38px}
+  .hero-by{font-size:16px}
+}
+
+/* ---------- audience ---------- */
+.audience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:auto}
+.audience-item{display:flex;gap:12px;align-items:flex-start;background:var(--white);padding:19px 22px;border-radius:20px;border:1px solid var(--line);font-weight:700;transition:border-color .25s,transform .25s,box-shadow .25s}
+.audience-item:hover{border-color:var(--gold);transform:translateX(-5px);box-shadow:0 12px 30px rgba(43,43,43,.07)}
+.audience-item::before{content:"✓";flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(46,94,78,.1);color:var(--green);font-size:15px;font-weight:900;margin-top:2px}
+
+/* ---------- journey ---------- */
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stage{background:rgba(247,244,238,.07);border:1px solid rgba(247,244,238,.14);border-radius:24px;padding:28px 22px;transition:transform .35s,border-color .35s;position:relative;overflow:hidden}
+.stage::after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:var(--gold);opacity:.1;left:-30px;bottom:-30px;transition:transform .4s}
+.stage:hover{transform:translateY(-9px);border-color:rgba(200,155,60,.55)}
+.stage:hover::after{transform:scale(2)}
+.stage-num{color:var(--gold-l);font-size:15px;font-weight:900}
+.stage h3{font-size:24px;margin:10px 0 4px;line-height:1.4}
+.stage .days{color:rgba(247,244,238,.62);font-size:14px;margin-bottom:14px;font-weight:800}
+.stage p{color:rgba(247,244,238,.8);font-size:17px;line-height:1.85}
+.stage .goal{margin-top:18px;padding-top:15px;border-top:1px solid rgba(247,244,238,.14);font-size:16px;color:var(--cream)}
+
+/* ---------- transformation ---------- */
+.transformation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:820px;margin-inline:auto}
+.transform{aspect-ratio:1/1;padding:24px 20px;border-radius:26px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);box-shadow:0 16px 45px rgba(43,43,43,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:transform .35s,box-shadow .35s}
+.transform:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:var(--shadow)}
+.transform:last-child{grid-column:1/-1;width:calc(50% - 11px);justify-self:center}
+.transform .icon{width:92px;height:92px;border-radius:28px;display:grid;place-items:center;margin-bottom:16px;font-size:46px;background:linear-gradient(135deg,rgba(46,94,78,.13),rgba(200,155,60,.14));box-shadow:inset 0 0 0 1px rgba(46,94,78,.08)}
+.transform h3{font-size:23px;margin-bottom:6px;line-height:1.4}
+.transform p{font-size:16px;line-height:1.65;color:#5f6862;max-width:260px}
+
+/* ---------- workbook ---------- */
+.workbook{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.workbook>*{min-width:0}
+.book-wrap{position:relative;min-height:540px;padding-top:50px;display:grid;place-items:center}
+.book-kicker{position:absolute;top:4px;left:50%;transform:translateX(-50%);color:var(--gold-l);font-weight:900;font-size:19px;white-space:nowrap;z-index:5}
+.book-shadow{position:absolute;width:70%;height:42px;bottom:62px;background:rgba(0,0,0,.28);filter:blur(24px);border-radius:50%}
+.book-btn{position:relative;z-index:2;display:block;border:0;background:none;padding:0;line-height:0;cursor:zoom-in}
+.book{width:min(360px,76vw);height:auto;border-radius:7px;display:block;transform:perspective(1000px) rotate(-6deg) rotateY(-8deg);box-shadow:28px 35px 55px rgba(0,0,0,.3);animation:bookFloat 5.5s ease-in-out infinite;transition:box-shadow .4s}
+.book-btn:hover .book{animation-play-state:paused;box-shadow:0 38px 80px rgba(0,0,0,.4),0 0 0 10px rgba(200,155,60,.12)}
+@keyframes bookFloat{0%,100%{transform:perspective(1000px) rotate(-6deg) rotateY(-8deg) translateY(0)}50%{transform:perspective(1000px) rotate(-4deg) rotateY(-5deg) translateY(-13px)}}
+.book-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:rgba(247,244,238,.65);font-size:14px;font-weight:700;white-space:nowrap;display:inline-flex;gap:7px;align-items:center}
+.workbook-copy p{color:rgba(247,244,238,.8);font-size:18px}
+.workbook-copy .tagline{color:var(--gold-l);font-size:22px;font-weight:900;margin-top:22px}
+
+/* editorial page gallery */
+.wb-gallery{margin-top:84px;--sw:min(300px,72vw)}
+.wb-head{display:grid;grid-template-columns:minmax(0,1fr);align-items:end;gap:18px;padding-bottom:20px;margin-bottom:10px;border-bottom:1px solid rgba(247,244,238,.2)}
+.wb-eyebrow{color:var(--gold-l);font-weight:900;font-size:15px;letter-spacing:.5px}
+.wb-head h3{font-size:clamp(28px,4vw,44px);line-height:1.25;margin:2px 0 6px;font-weight:900}
+.wb-head p{color:rgba(247,244,238,.74);font-size:17px;max-width:540px}
+.wb-track{display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;padding:30px calc(50% - var(--sw)/2) 34px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y;outline-offset:-4px}
+.wb-track::-webkit-scrollbar{display:none}
+.page-slide{flex:0 0 var(--sw);margin:0;scroll-snap-align:center;scroll-snap-stop:always;opacity:.5;transform:scale(.9);transition:transform .5s ease,opacity .5s ease}
+.page-slide.is-active{opacity:1;transform:none}
+.page-media{display:block;width:100%;padding:9px;border:0;border-radius:6px;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.38);cursor:zoom-in;transform:rotate(-.9deg);transition:transform .45s ease}
+.page-slide:nth-child(even) .page-media{transform:rotate(.9deg)}
+.page-slide.is-active .page-media{transform:none}
+.page-media img{display:block;width:100%;height:calc(var(--sw)*1.3);object-fit:contain;background:#F4F1EA;border-radius:3px}
+.page-slide figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(247,244,238,.22);font-size:14px;font-weight:700;color:rgba(247,244,238,.78);line-height:1.5}
+.page-slide figcaption b{color:var(--gold-l);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wb-controls{display:flex;align-items:center;gap:16px;max-width:560px;margin:0 auto}
+.wb-progress{flex:1;height:3px;border-radius:3px;background:rgba(247,244,238,.2);overflow:hidden}
+.wb-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));transform-origin:right;transform:scaleX(.05);transition:transform .4s ease}
+.wb-thumbs{display:flex;gap:8px;overflow-x:auto;padding:18px 4px 6px;justify-content:flex-start;scrollbar-width:none;max-width:100%}
+.wb-thumbs::-webkit-scrollbar{display:none}
+.wb-thumbs button{flex:0 0 auto;width:46px;height:60px;padding:2px;border-radius:7px;border:2px solid transparent;background:rgba(247,244,238,.12);opacity:.6;transition:opacity .25s,border-color .25s,transform .25s}
+.wb-thumbs button img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
+.wb-thumbs button:hover{opacity:1}
+.wb-thumbs button[aria-current="true"]{opacity:1;border-color:var(--gold);transform:translateY(-3px)}
+
+/* ---------- included ---------- */
+.included{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 18px;margin-top:10px}
+.include{position:relative;min-height:235px;padding:50px 20px 25px;background:var(--white);border:1px solid var(--line);border-radius:24px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;box-shadow:0 12px 35px rgba(43,43,43,.06);transition:transform .35s ease,border-color .35s,box-shadow .35s}
+.include:hover{transform:translateY(-7px);border-color:rgba(200,155,60,.55);box-shadow:var(--shadow)}
+.include-icon{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:66px;height:66px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#F5E7C3,#EBCB84);color:#8a6416;font-size:25px;font-weight:900;border:6px solid var(--cream);box-shadow:0 12px 25px rgba(43,43,43,.12);transition:transform .35s}
+.include:hover .include-icon{transform:translateX(-50%) translateY(-4px) scale(1.06)}
+.include-title{font-size:20px;line-height:1.4;font-weight:900}
+.include-text{color:#5f6862;font-size:16px;line-height:1.7;font-weight:500;max-width:270px}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:.72fr 1.28fr;gap:70px;align-items:center}
+.about>*{min-width:0}
+.portrait-frame{position:relative;max-width:390px;margin:auto;width:100%}
+.portrait-frame::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--gold);border-radius:28px}
+.portrait{width:100%;height:auto;border-radius:28px;display:block;position:relative;z-index:2;box-shadow:var(--shadow)}
+.about-copy p{color:rgba(247,244,238,.8);margin-bottom:16px;font-size:18px}
+.about-copy .kicker::after{margin-inline:0}
+.about-copy .kicker{margin-bottom:6px}
+.about-copy h2{font-size:clamp(32px,4.2vw,50px)}
+.about-name{color:var(--gold-l);font-size:24px;font-weight:900;margin-bottom:10px}
+.books{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.book-tag{border:1px solid rgba(230,195,111,.5);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:14px;line-height:1.6}
+
+/* ---------- pricing ---------- */
+.pricing-grid{display:flex;flex-direction:column;gap:24px;max-width:680px;margin:0 auto 22px}
+.price-box{position:relative;overflow:hidden;text-align:center;padding:34px 30px;border-radius:28px;background:var(--white);border:1px solid rgba(46,94,78,.18);box-shadow:0 14px 38px rgba(30,55,43,.07)}
+.price-box.group-price{padding-top:62px;border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF6,#fff);box-shadow:0 22px 60px rgba(200,155,60,.2)}
+.group-ribbon{position:absolute;top:0;right:0;left:0;padding:9px 10px;background:linear-gradient(100deg,var(--gold),var(--gold-l),var(--gold));background-size:200% 100%;color:var(--ink);font-weight:900;font-size:15px;line-height:1.5;animation:slide 7s linear infinite}
+.price-label{color:var(--green);font-weight:900;font-size:21px;line-height:1.5}
+.subscription-label{color:#626c66;font-weight:700;font-size:17px;margin-top:2px}
+.subscription-price{font-size:clamp(46px,7vw,64px);font-weight:900;color:var(--green);line-height:1.15;margin:8px 0}
+.subscription-price small{font-size:.4em}
+.old-price{margin:-4px 0 12px;color:#8b918d;font-size:22px;font-weight:700;line-height:1.4}
+.old-price s{text-decoration-thickness:2px;text-decoration-color:var(--red,#C00000)}
+.saving-note{display:inline-block;background:#F7E8BD;color:#674B0D;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.6}
+.price-features{list-style:none;margin:20px 0;text-align:right;line-height:1.8}
+.price-features li{padding:8px 0;border-bottom:1px solid rgba(46,94,78,.09);font-size:17px}
+.price-features li:last-child{border-bottom:0}
+.price-features li::before{content:"✓";color:var(--green);font-weight:900;margin-left:10px}
+.price-box .btn{min-width:300px;max-width:100%}
+.price-micro{font-size:14px;color:#6b726d;line-height:1.8;margin:14px 0 0}
+.payment-note{text-align:center;font-size:15px;line-height:1.9;color:var(--muted);max-width:800px;margin:18px auto 0}
+
+/* ---------- faq ---------- */
+.faq{max-width:850px;margin:auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;border:0;background:transparent;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:right;font-weight:900;font-size:19px;line-height:1.6;color:var(--ink)}
+.faq-q .plus{flex:0 0 auto;color:var(--gold);font-size:28px;line-height:1;transition:transform .3s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:#5c635e}
+.faq-a p{padding:0 0 22px;font-size:18px;line-height:1.95}
+.faq-item.open .plus{transform:rotate(45deg)}
+.no-js .faq-a{max-height:none}
+
+/* ---------- final + footer ---------- */
+.final{position:relative;overflow:hidden;text-align:center;padding:140px 0 120px;color:var(--cream);isolation:isolate;
+  background:radial-gradient(circle at 50% 115%,rgba(230,195,111,.22),transparent 48%),linear-gradient(160deg,#2E5E4E,#214538)}
+.final>.container{position:relative;z-index:2}
+.final::before{content:"";position:absolute;z-index:0;width:420px;height:420px;border-radius:62% 38% 55% 45%/48% 58% 42% 52%;background:rgba(247,244,238,.05);top:-120px;inset-inline-start:-120px;animation:morph 26s ease-in-out infinite alternate;animation-play-state:paused}
+.final.in-view::before{animation-play-state:running}
+.final h2{max-width:850px;margin:0 auto 22px}
+.final p{max-width:720px;margin:0 auto 22px;color:rgba(247,244,238,.78);font-size:19px}
+.final .btn{margin-top:10px}
+.footer{background:var(--ink);color:rgba(247,244,238,.65);padding:35px 0;text-align:center;font-size:14px}
+.footer img{width:130px;height:auto;object-fit:contain;margin-bottom:8px}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:99999;background:rgba(9,16,13,.97);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:12px 14px 16px;animation:fade .25s ease}
+.lb[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 10px;color:var(--cream)}
+.lb-count{font-weight:800;font-size:15px;direction:ltr;opacity:.85}
+.lb-tools{display:flex;gap:10px}
+.lb-btn{height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(247,244,238,.3);background:rgba(247,244,238,.1);color:var(--cream);font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}
+.lb-btn:hover{background:rgba(247,244,238,.22)}
+.lb-stage{position:relative;overflow:auto;display:flex;border-radius:12px;min-height:0;touch-action:pan-y pinch-zoom}
+.lb-stage img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;cursor:zoom-in;user-select:none;-webkit-user-drag:none;background:#fff}
+.lb.zoomed .lb-stage img{max-width:none;max-height:none;width:210%;cursor:zoom-out}
+.lb-nav{position:absolute;top:50%;margin-top:-23px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(247,244,238,.3);background:rgba(16,28,23,.72);color:var(--cream);display:grid;place-items:center;font-size:22px;line-height:1}
+.lb-nav:hover{background:rgba(16,28,23,.95)}
+.lb-prev{right:12px}.lb-next{left:12px}
+.lb.zoomed .lb-nav{display:none}
+.lb-caption{max-width:760px;margin:12px auto 0;text-align:center;color:var(--cream);font-size:18px;line-height:1.8;font-weight:600;max-height:22vh;overflow:auto}
+body.lb-open{overflow:hidden}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js .reveal.visible{opacity:1;transform:none}
+.js .reveal.visible.transform,.js .reveal.visible.include,.js .reveal.visible.stage,.js .reveal.visible.audience-item{transition:opacity .8s ease,transform .35s ease,box-shadow .35s,border-color .35s;transition-delay:var(--d,0ms),0s,0s,0s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+}
+@media (max-width:900px){
+  .workbook,.about{grid-template-columns:1fr;gap:44px}
+  .workbook-copy{text-align:center}
+  .about-copy{text-align:center}
+  .about-copy .kicker::after{margin-inline:auto}
+  .books{justify-content:center}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .book-wrap{min-height:470px}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .section{padding:84px 0}
+  .container{width:min(100% - 24px,1120px)}
+  .nav{top:10px;width:calc(100% - 16px);padding:6px 8px}
+  .nav-logo{width:104px;height:46px}
+  .nav-cta{height:40px;padding:0 14px;font-size:13px}
+  .section-menu summary{width:40px;height:40px}
+  .hero{padding:112px 0 48px}
+  .hero-art{min-height:165px}
+  .phone{width:122px}
+  .section-head{margin-bottom:40px}
+  .section-head p{font-size:18px}
+  .wave{height:34px}
+  .hero-buttons .btn{width:100%}
+
+  /* testimonials become a swipeable strip of large cards */
+
+  .audience{grid-template-columns:1fr}
+  .transformation{gap:12px}
+  .transform{padding:18px 10px}
+  .transform:last-child{width:calc(50% - 6px)}
+  .transform .icon{width:66px;height:66px;border-radius:20px;font-size:32px;margin-bottom:10px}
+  .transform h3{font-size:18px}
+  .transform p{font-size:14px;line-height:1.55}
+  .included{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 12px}
+  .include{min-height:250px;padding-inline:14px}
+  .include-title{font-size:17px}
+  .include-text{font-size:15px}
+  .wb-gallery{margin-top:60px}
+  .wb-track{gap:14px;padding-inline:calc(50% - var(--sw)/2)}
+  .price-box{padding:28px 20px}
+  .price-box.group-price{padding-top:58px}
+  .price-box .btn{min-width:0;width:100%}
+  .final{padding:110px 0 90px}
+  .lb{padding:10px 8px 12px}
+  .lb-nav{top:auto;bottom:6px;margin:0}
+  .lb-caption{font-size:16px;padding:0 54px;min-height:50px}
+}
+@media (max-width:520px){
+  .included{grid-template-columns:1fr}
+  .stages{grid-template-columns:1fr}
+  .include{min-height:200px}
+}
+@media (max-width:390px){
+  .nav-logo{width:92px}
+  .nav-cta{padding:0 11px;font-size:12px}
+  .transform .icon{width:58px;height:58px;font-size:28px}
+  .transform h3{font-size:16px}
+  .transform p{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- next cohort card + countdown ---------- */
+.hero-promise{text-wrap:balance;border-radius:22px;padding:8px 18px;margin:0 auto 18px;max-width:100%;font-size:clamp(14px,3.6vw,16px);line-height:1.7;text-align:center;justify-content:center}
+.hero-promise[hidden]{display:none}
+.next-cohort{position:relative;padding:6px 0 64px}
+.next-cohort[hidden]{display:none}
+.ncard{position:relative;overflow:hidden;isolation:isolate;max-width:820px;margin:0 auto;text-align:center;color:var(--cream);
+  padding:44px clamp(20px,5vw,56px) 40px;border-radius:var(--radius);
+  background:radial-gradient(circle at 85% 0%,rgba(230,195,111,.22),transparent 45%),linear-gradient(160deg,#2E5E4E 0%,#27513F 55%,#214538 100%);
+  border:1px solid rgba(230,195,111,.45);box-shadow:var(--shadow),0 0 0 6px rgba(200,155,60,.08)}
+.ncard::before{content:"";position:absolute;z-index:-1;width:300px;height:300px;top:-130px;inset-inline-start:-110px;border-radius:62% 38% 55% 45%/48% 58% 42% 52%;background:rgba(247,244,238,.06)}
+.ncard-eyebrow{display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(230,195,111,.14);border:1px solid rgba(230,195,111,.4);color:var(--gold-l);font-size:14px;font-weight:800;line-height:1.6;margin-bottom:16px}
+.ncard h2{font-size:clamp(26px,4.4vw,42px);line-height:1.35;font-weight:900;margin:0 0 6px;color:var(--cream)}
+.ncard h2 b{color:var(--gold-l);font-weight:900;white-space:nowrap}
+.ncard-sub{color:rgba(247,244,238,.78);font-size:17px;margin:0 0 26px}
+.countdown{display:flex;justify-content:center;align-items:stretch;gap:12px;margin:0 auto 30px;direction:ltr;max-width:560px}
+.cd-box{flex:1 1 0;min-width:0;padding:14px 8px 10px;border-radius:22px;background:rgba(247,244,238,.08);border:1px solid rgba(247,244,238,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cd-num{display:block;font-size:clamp(34px,7.4vw,60px);line-height:1.05;font-weight:900;color:var(--gold-l);font-variant-numeric:tabular-nums;letter-spacing:1px}
+.cd-box.sec .cd-num{color:var(--cream)}.cd-label{display:block;margin-top:2px;font-size:16px;font-weight:800;color:rgba(247,244,238,.82)}
+.ncard .btn-primary{background:linear-gradient(110deg,var(--gold) 0%,var(--gold-l) 50%,var(--gold) 100%);background-size:220% 100%;color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.25);min-height:58px;padding:8px 34px;font-size:18px}
+.ncard .btn-primary:hover{background-position:100% 0;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.ncard-note{margin-top:14px;font-size:14px;color:rgba(247,244,238,.62)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){.next-cohort{padding-bottom:48px}.ncard{padding:34px 18px 30px}.countdown{gap:7px}.cd-box{padding:10px 2px 8px;border-radius:14px}.cd-label{font-size:13px}.ncard .btn-primary{width:100%;padding:8px 18px;font-size:17px}}
+
+/* ---------- dark animated hero ---------- */
+.hero{background:radial-gradient(circle at 15% 10%,rgba(230,195,111,.16),transparent 34%),radial-gradient(circle at 88% 80%,rgba(58,116,97,.55),transparent 40%),linear-gradient(165deg,#2E5E4E 0%,#254c3e 52%,#1a382d 100%);color:var(--cream);padding-bottom:110px}
+.hero::before{background:rgba(247,244,238,.05);animation-play-state:running}
+.hero::after{border-color:rgba(230,195,111,.35)}
+.hero-fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero-fx .au{position:absolute;border-radius:50%;opacity:.7}
+.hero-fx .a1{width:52vmax;height:52vmax;top:-22vmax;right:-14vmax;background:radial-gradient(closest-side,rgba(230,195,111,.34),transparent);animation:auA 16s ease-in-out infinite alternate}
+.hero-fx .a2{width:46vmax;height:46vmax;bottom:-20vmax;left:-12vmax;background:radial-gradient(closest-side,rgba(92,170,142,.42),transparent);animation:auB 19s ease-in-out infinite alternate}
+.hero-fx .a3{width:30vmax;height:30vmax;top:30%;left:38%;background:radial-gradient(closest-side,rgba(247,244,238,.14),transparent);animation:auA 23s ease-in-out infinite alternate-reverse}
+@keyframes auA{to{transform:translate3d(-9vmax,10vmax,0) scale(1.2)}}
+@keyframes auB{to{transform:translate3d(11vmax,-8vmax,0) scale(1.15)}}
+.hero-fx .spark{position:absolute;bottom:-14px;border-radius:50%;background:radial-gradient(circle,#F6DC9A,rgba(230,195,111,0) 70%);opacity:0;animation:spark linear infinite}
+@keyframes spark{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.9}85%{opacity:.5}100%{transform:translate3d(var(--dx,20px),-105vh,0) scale(1);opacity:0}}
+.hero:not(.in-view) .au,.hero:not(.in-view) .spark{animation-play-state:paused}
+.hero h1{color:var(--cream);text-shadow:0 6px 30px rgba(0,0,0,.25)}
+.hero-lead{color:rgba(247,244,238,.86)}
+.hero-lead b{color:var(--gold-l)}
+.hero-promise{position:relative;overflow:hidden;background:rgba(230,195,111,.12);border:1px solid rgba(230,195,111,.45);color:var(--gold-l)}
+.hero-promise::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sweep 5s ease-in-out 1.2s infinite}
+@keyframes sweep{0%{left:-90px}35%,100%{left:120%}}
+.phone{border-color:#9cb0a6;box-shadow:0 0 0 1px rgba(230,195,111,.25),0 18px 34px rgba(0,0,0,.35);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.phone::before{background:#9cb0a6}
+.phone-ring{border-color:rgba(230,195,111,.6)}
+.phone-ring.r2{width:290px;height:290px;border-color:rgba(247,244,238,.18);animation-delay:1.3s}
+.hero .btn-primary{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--gold) 0%,var(--gold-l) 50%,var(--gold) 100%);background-size:220% 100%;color:var(--ink);animation:ctaGlow 2.8s ease-in-out infinite}
+.hero .btn-primary::after{content:"";position:absolute;top:0;bottom:0;width:50px;left:-70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 4s ease-in-out 2s infinite}
+.hero .btn-primary:hover{background-position:100% 0}
+@keyframes ctaGlow{0%,100%{box-shadow:0 14px 30px rgba(0,0,0,.25),0 0 0 0 rgba(230,195,111,.5)}50%{box-shadow:0 14px 30px rgba(0,0,0,.25),0 0 0 14px rgba(230,195,111,0)}}
+.hero .seats-note{background:rgba(192,0,0,.22);border-color:rgba(255,130,130,.4);color:#ffc9c9}
+.hero-by{color:var(--gold-l);text-align:center;line-height:1.6}
+.hero .meta{background:rgba(247,244,238,.09);border-color:rgba(247,244,238,.2);color:var(--cream);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none;transition:transform .3s,background .3s}
+.hero .meta:hover{transform:translateY(-3px);background:rgba(247,244,238,.16)}
+.hero-divider{display:none}
+.hero .wave.bottom{height:70px}
+/* staggered entrance */
+.hero .reveal>*{animation:heroRise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .reveal>:nth-child(1){animation-delay:.05s}.hero .reveal>:nth-child(2){animation-delay:.18s}.hero .reveal>:nth-child(3){animation-delay:.32s}.hero .reveal>:nth-child(4){animation-delay:.46s}.hero .reveal>:nth-child(5){animation-delay:.6s}.hero .reveal>:nth-child(6){animation-delay:.72s}.hero .reveal>:nth-child(7){animation-delay:.84s}.hero .reveal>:nth-child(8){animation-delay:.96s}
+@keyframes heroRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@supports (-webkit-background-clip:text) or (background-clip:text){.hero h1 span{background:linear-gradient(100deg,#E0B554,#FBE7A8,#E6C36F,#D9AA43);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shimmer 6s ease-in-out infinite alternate}}
+@media (max-width:760px){.hero{padding-bottom:84px}.hero-fx .a1,.hero-fx .a2{width:70vmax;height:70vmax}.hero .wave.bottom{height:44px}.phone-ring.r2{width:240px;height:240px}}
+
+/* ---------- in-page registration dialog ---------- */
+body.reg-open{overflow:hidden}
+dialog.rg{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(18,38,31,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:var(--ink)}
+dialog.rg:not([open]){display:none}
+dialog.rg::backdrop{background:transparent}
+.rg-scroll{height:100%;overflow-y:auto;display:grid;place-items:center;padding:18px 12px;-webkit-overflow-scrolling:touch}
+.rg-card{position:relative;width:min(560px,100%);background:var(--cream);border-radius:26px;padding:34px clamp(18px,4vw,34px) 28px;box-shadow:0 30px 90px rgba(0,0,0,.35);border:1px solid rgba(200,155,60,.4);animation:rgIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rgIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.rg-x{position:absolute;top:12px;inset-inline-start:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:24px;line-height:1;display:grid;place-items:center;color:var(--green)}
+.rg-card h2{font-size:clamp(24px,4.6vw,32px);line-height:1.3;font-weight:900;margin:6px 0 4px;color:var(--green);text-align:center}
+.rg-sub{text-align:center;color:var(--muted);font-size:16px;margin-bottom:20px;line-height:1.8}
+.rg-f{margin-bottom:14px}
+.rg-f>label,.rg-f>.rg-l{display:block;font-weight:800;font-size:15px;margin-bottom:5px;color:var(--ink);line-height:1.6}
+.rg-f input[type=text],.rg-f input[type=email],.rg-f input[type=tel],.rg-f select,.rg-f textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(46,94,78,.25);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.rg-f textarea{min-height:84px;resize:vertical}
+.rg-f input:focus,.rg-f select:focus,.rg-f textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,155,60,.2)}
+.rg-f .ltr{direction:ltr;text-align:left}
+.rg-f .bad{border-color:var(--red)}
+.rg-hint{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.6}
+.rg-opts{display:grid;gap:8px}
+.rg-opt{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(46,94,78,.25);background:#fff;cursor:pointer;font-weight:700;line-height:1.5;transition:border-color .2s,background .2s}
+.rg-opt input{accent-color:var(--green);width:19px;height:19px;flex:0 0 auto}
+.rg-opt:has(input:checked){border-color:var(--green);background:#EAF1EC}
+.rg-opt small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.rg-pay{margin:6px 0 12px;padding:14px 16px;border-radius:16px;background:#fff;border:1px dashed rgba(200,155,60,.7);font-size:15px;line-height:1.9}
+.rg-ack{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px;line-height:1.7;margin-bottom:14px}
+.rg-ack input{accent-color:var(--green);width:19px;height:19px;margin-top:5px;flex:0 0 auto}
+.rg-err{display:none;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:rgba(192,0,0,.08);border:1px solid rgba(192,0,0,.25);color:#9a1b1b;font-weight:800;font-size:14.5px;line-height:1.7}
+.rg-err.on{display:block}
+.rg-go{width:100%;min-height:56px;font-size:18px}
+.rg-go[disabled]{opacity:.7;cursor:progress}
+.rg-alt{text-align:center;margin-top:14px;font-size:14px;color:var(--muted)}
+.rg-alt a{color:var(--green);font-weight:800;text-decoration:underline}
+.rg-hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
+.rg-ok{text-align:center;padding:10px 0}
+.rg-ok .tick{width:78px;height:78px;margin:6px auto 14px;border-radius:50%;background:var(--green);display:grid;place-items:center;animation:tickPop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes tickPop{from{transform:scale(.3);opacity:0}}
+.rg-ok .tick svg{width:40px;height:40px;stroke:var(--gold-l);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rg-ok h2{margin-top:0}
+.rg-ok .rg-pay{text-align:right}
+
+/* ---------- payment cards ---------- */
+.pay{margin:4px 0 14px;display:grid;gap:12px;text-align:right}
+.pay-title{font-weight:900;font-size:19px;color:var(--green)}
+.pay-price{font-size:15px;line-height:1.8;color:var(--ink);margin-top:-6px}
+.pay-price b{color:var(--green)}
+.pay-card{background:#fff;border:1.5px solid rgba(46,94,78,.22);border-radius:18px;padding:14px 16px}
+.pay-h{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;color:var(--green);margin-bottom:10px}
+.pay-h i{font-style:normal;display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(200,155,60,.18);color:#8a6310;font-size:12.5px;font-weight:800}
+.pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pay-num{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;font-size:clamp(15px,4.4vw,19px);letter-spacing:.5px;color:var(--ink);word-break:break-all}
+.rg-copy{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--green);background:var(--cream);color:var(--green);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.rg-copy:hover{background:var(--green);color:#fff}
+.rg-copy:active{transform:scale(.96)}
+.rg-copy.done{background:var(--green);color:#fff;border-color:var(--green)}
+.pay-slip{direction:ltr;text-align:left;background:var(--cream);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700;font-size:14.5px;line-height:1.85;letter-spacing:.2px;color:var(--ink)}
+.pay-ccp{direction:ltr;unicode-bidi:isolate;font-weight:800;font-size:16px;color:var(--ink)}
+.pay-ccp span{display:inline-block;margin-inline-start:10px;color:var(--muted);font-weight:700}
+.pay-tg{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;border-radius:20px;padding:16px;background:linear-gradient(135deg,#EAF6FC,#DDF0FA);border:1.5px solid rgba(34,158,217,.4)}
+.tg-logo{width:54px;height:54px;border-radius:50%;background:#229ED9;display:grid;place-items:center;box-shadow:0 8px 18px rgba(34,158,217,.35)}
+.tg-logo svg{width:28px;height:28px;margin-inline-end:3px}
+.tg-txt b{display:block;font-size:15.5px;line-height:1.7;color:#173a4a}
+.tg-txt span{display:block;font-size:14px;line-height:1.7;color:#335b6d}
+.tg-txt small{display:block;direction:ltr;text-align:right;font-size:13px;color:#4c7587;margin-top:2px}
+.tg-btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;background:#229ED9;color:#fff;font-weight:900;font-size:17px;text-decoration:none;transition:background .2s,transform .15s}
+.tg-btn:hover{background:#1b86b8}.tg-btn:active{transform:scale(.98)}
+.tg-btn svg{width:20px;height:20px}
+.rg-ok .pay{margin-top:10px}
+
+.rg-note{margin:2px 0 14px;text-align:center;font-size:14.5px;font-weight:700;color:var(--green);line-height:1.7}
+.steps{list-style:none;display:flex;justify-content:center;gap:6px;margin:0 0 16px;padding:0;direction:rtl}
+.steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--muted);position:relative;text-align:center}
+.steps li b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e6e1d4;color:#7a7a6e;font-size:14px}
+.steps li.done{color:var(--green)}.steps li.done b{background:var(--green);color:#fff}
+.steps li.now{color:#8a6310}.steps li.now b{background:var(--gold);color:#fff;box-shadow:0 0 0 5px rgba(200,155,60,.25)}
+.rg-close2{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:14.5px;text-decoration:underline;cursor:pointer;padding:8px 16px}
+.rg-ok .rg-sub{margin-bottom:14px;font-weight:700;color:var(--ink)}
+
+/* Telegram username guidance additions */
+.tg-purpose{margin-top:12px;padding:12px 14px;border-radius:13px;background:#EAF1EC;border:1px solid rgba(46,94,78,.2);color:#214538;font-size:14px;line-height:1.8}
+.tg-help-shot{margin-top:12px;overflow:hidden;border:1px solid #d5dce2;border-radius:16px;background:#f4f6f8;color:#202b36;box-shadow:0 8px 22px rgba(43,43,43,.08);font-family:Arial,sans-serif;direction:ltr}
+.tg-shot-top{height:42px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e1e6eb;color:#287bb5;font-size:19px}
+.tg-shot-top strong{font-size:14px;color:#263746}
+.tg-shot-profile{display:flex;align-items:center;gap:12px;padding:16px;background:#fff;border-bottom:1px solid #e7ebef}
+.tg-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#6fa8d5;color:#fff;font-size:22px;font-weight:bold}
+.tg-shot-profile strong,.tg-shot-profile small{display:block}.tg-shot-profile strong{font-size:14px}.tg-shot-profile small{font-size:12px;color:#73808c;margin-top:3px}
+.tg-shot-row{display:flex;align-items:center;gap:12px;padding:14px;background:#fff}
+.tg-shot-icon{font-size:21px;color:#71808d}.tg-shot-row small,.tg-shot-row b{display:block}.tg-shot-row small{font-size:11px;color:#73808c;margin-bottom:3px}.tg-shot-row b{font-size:14px;color:#287bb5}.tg-shot-arrow{margin-left:auto;color:#9aa5ae;font-size:22px}
+.tg-shot-highlight{margin:0 12px 10px;padding:9px 12px;border:2px solid #d7a83d;border-radius:10px;background:#fff8e4;color:#654c14;text-align:center;font:700 13px/1.6 'Tajawal',sans-serif;direction:rtl}
+.tg-shot-caption{padding:0 12px 12px;text-align:center;font:12px/1.6 'Tajawal',sans-serif;color:#66717c;direction:rtl}
+.tg-support{margin-top:10px;font-size:13px;line-height:1.8;color:var(--muted)}.tg-support a{color:var(--green);font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.rg-required{color:#a34820;font-size:13px}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="nav" aria-label="التنقل الرئيسي">
+  <a class="nav-logo-link" href="#top" aria-label="العودة إلى البداية"><img class="nav-logo" alt="تحدي التحرر الرقمي" src="/assets/images/image-01.webp" width="120" height="50"></a>
+  <details class="section-menu">
+    <summary aria-label="أقسام الصفحة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+    <div class="section-menu-panel">
+      <a href="#top">البداية</a><a href="#testimonials">آراء المشاركين</a><a href="#audience">لمن صُمم التحدي؟</a><a href="#journey">مراحل الرحلة</a><a href="#transformation">التحول</a><a href="#workbook">دفتر المشارك</a><a href="#included">ماذا يشمل الاشتراك؟</a><a href="#about">من أنا؟</a><a href="#pricing">السعر والاشتراك</a><a href="#how">كيف أسجل؟</a><a href="#faq">أسئلة شائعة</a><a href="#start">ابدأ الآن</a>
+    </div>
+  </details>
+  <a class="nav-cta" href="#register" data-reg>ابدأ الآن</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-fx" id="hero-fx" aria-hidden="true"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i></div>
+  <div class="hero-grid">
+    <div class="reveal">
+      <p class="eyebrow hero-promise" id="hero-promise">تريد بداية مختلفة ل2027؟ هذا التحدي مصمم خصيصا لك</p>
+      <h1>تحدي <span>التحرر</span><br>الرقمي</h1>
+      <div class="hero-art" aria-hidden="true">
+        <div class="phone-ring"></div><div class="phone-ring r2"></div>
+        <div class="phone"><div class="phone-content"><img class="phone-logo" alt="" src="/assets/images/image-02.webp" width="118" height="118"></div></div>
+      </div>
+      <p class="hero-lead">تفتح هاتفك بلا سبب وتتأجل الأشياء المهمة؟ في <b>15 يومًا</b>، خطوة بخطوة، تعود لتفتحه <b>باختيارك</b> لا بالعادة، ويعود إليك وقتك وتركيزك للقراءة والعمل ومن تحب.</p>
+      <div class="hero-buttons"><a class="btn btn-primary" href="#register" data-reg>أريد استعادة السيطرة على هاتفي</a></div>
+      <div class="seats-note"><span class="seats-dot"></span>المقاعد محدودة في كل دفعة</div>
+      <p class="hero-by">من تصميم د. عبد المجيد<br>طبيب ومؤلف</p>
+      <div class="hero-meta"><div class="meta">أونلاين عبر Telegram</div><div class="meta">15 تمرينًا</div><div class="meta">15 تحديًا عمليًا</div><div class="meta">4 محاضرات مسجلة</div><div class="meta">بثوث مباشرة</div><div class="meta">ضمان استعادة المال</div></div>
+      <span class="hero-divider" aria-hidden="true">⌒</span>
+    </div>
+  </div>
+  <div class="wave bottom" aria-hidden="true"></div>
+</section>
+
+<section class="next-cohort" id="next-cohort" aria-labelledby="ncard-title" hidden>
+  <div class="container">
+    <div class="ncard reveal">
+      <span class="ncard-eyebrow">بداية مختلفة للعام الجديد</span>
+      <h2 id="ncard-title">تنطلق الدفعة القادمة يوم <b>01 جانفي 2027</b></h2>
+      <p class="ncard-sub">ادخل عامك الجديد وأنت من يقرّر متى يفتح هاتفه، لا العادة.</p>
+      <div class="countdown" role="timer" aria-live="off">
+        <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-label">يوم</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">ساعة</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">دقيقة</span></div>
+        <div class="cd-box sec"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">ثانية</span></div>
+      </div>
+      <span class="sr-only" id="cd-sr"></span>
+      <a class="btn btn-primary" href="#register" data-reg>أريد بداية مختلفة لعام 2027</a>
+      <p class="ncard-note">المقاعد محدودة في كل دفعة</p>
+    </div>
+  </div>
+</section>
+
+<section class="section proof-section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">تجارب حقيقية</div><h2>ماذا تغيّر لدى المشاركين؟</h2><p>هذه مقتطفات من رسائل المشاركين وتجاربهم أثناء رحلة التحرر الرقمي. تختلف النتائج من شخص لآخر، لكن التجربة تمنحك خطوات عملية لتبدأ التغيير.</p>
+    <div class="proof-stats"><div class="proof-stat"><b class="count-up" data-target="2">0</b><span>دفعتان سابقتان</span></div><div class="proof-stat"><b class="count-up" data-target="82" data-prefix="+">0</b><span>مشارك سابق</span></div></div></div>
+  </div>
+  <div class="container">
+    <div class="wb-gallery proof-gallery" id="proof-gallery">
+      <div class="wb-track" id="proof-track" tabindex="0" role="region" aria-roledescription="معرض" aria-label="شهادات المشاركين">
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 1 من 15" aria-label="تكبير الشهادة 1"><img loading="lazy" decoding="async" alt="شهادة مشاركة 1 من ملف شهادات المشاركين" src="/assets/images/image-03.webp"></button><figcaption class="page-caption">شهادة مشاركة 1 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 2 من 15" aria-label="تكبير الشهادة 2"><img loading="lazy" decoding="async" alt="شهادة مشاركة 2 من ملف شهادات المشاركين" src="/assets/images/image-04.webp"></button><figcaption class="page-caption">شهادة مشاركة 2 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 3 من 15" aria-label="تكبير الشهادة 3"><img loading="lazy" decoding="async" alt="شهادة مشاركة 3 من ملف شهادات المشاركين" src="/assets/images/image-05.webp"></button><figcaption class="page-caption">شهادة مشاركة 3 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 4 من 15" aria-label="تكبير الشهادة 4"><img loading="lazy" decoding="async" alt="شهادة مشاركة 4 من ملف شهادات المشاركين" src="/assets/images/image-06.webp"></button><figcaption class="page-caption">شهادة مشاركة 4 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 5 من 15" aria-label="تكبير الشهادة 5"><img loading="lazy" decoding="async" alt="شهادة مشاركة 5 من ملف شهادات المشاركين" src="/assets/images/image-07.webp"></button><figcaption class="page-caption">شهادة مشاركة 5 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 6 من 15" aria-label="تكبير الشهادة 6"><img loading="lazy" decoding="async" alt="شهادة مشاركة 6 من ملف شهادات المشاركين" src="/assets/images/image-08.webp"></button><figcaption class="page-caption">شهادة مشاركة 6 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 7 من 15" aria-label="تكبير الشهادة 7"><img loading="lazy" decoding="async" alt="شهادة مشاركة 7 من ملف شهادات المشاركين" src="/assets/images/image-09.webp"></button><figcaption class="page-caption">شهادة مشاركة 7 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 8 من 15" aria-label="تكبير الشهادة 8"><img loading="lazy" decoding="async" alt="شهادة مشاركة 8 من ملف شهادات المشاركين" src="/assets/images/image-10.webp"></button><figcaption class="page-caption">شهادة مشاركة 8 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 9 من 15" aria-label="تكبير الشهادة 9"><img loading="lazy" decoding="async" alt="شهادة مشاركة 9 من ملف شهادات المشاركين" src="/assets/images/image-11.webp"></button><figcaption class="page-caption">شهادة مشاركة 9 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 10 من 15" aria-label="تكبير الشهادة 10"><img loading="lazy" decoding="async" alt="شهادة مشاركة 10 من ملف شهادات المشاركين" src="/assets/images/image-12.webp"></button><figcaption class="page-caption">شهادة مشاركة 10 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 11 من 15" aria-label="تكبير الشهادة 11"><img loading="lazy" decoding="async" alt="شهادة مشاركة 11 من ملف شهادات المشاركين" src="/assets/images/image-13.webp"></button><figcaption class="page-caption">شهادة مشاركة 11 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 12 من 15" aria-label="تكبير الشهادة 12"><img loading="lazy" decoding="async" alt="شهادة مشاركة 12 من ملف شهادات المشاركين" src="/assets/images/image-14.webp"></button><figcaption class="page-caption">شهادة مشاركة 12 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 13 من 15" aria-label="تكبير الشهادة 13"><img loading="lazy" decoding="async" alt="شهادة مشاركة 13 من ملف شهادات المشاركين" src="/assets/images/image-15.webp"></button><figcaption class="page-caption">شهادة مشاركة 13 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 14 من 15" aria-label="تكبير الشهادة 14"><img loading="lazy" decoding="async" alt="شهادة مشاركة 14 من ملف شهادات المشاركين" src="/assets/images/image-16.webp"></button><figcaption class="page-caption">شهادة مشاركة 14 / 15</figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="proof" data-caption="شهادة من المشاركين في تحدي التحرر الرقمي · 15 من 15" aria-label="تكبير الشهادة 15"><img loading="lazy" decoding="async" alt="شهادة مشاركة 15 من ملف شهادات المشاركين" src="/assets/images/image-17.webp"></button><figcaption class="page-caption">شهادة مشاركة 15 / 15</figcaption></figure>
+      </div>
+      <div class="wb-controls">
+        <button type="button" class="carousel-btn" data-act="prev" aria-label="الشهادة السابقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" transform="scale(-1 1) translate(-24 0)"/></svg></button>
+        <div class="wb-progress" aria-hidden="true"><i data-bar></i></div>
+        <button type="button" class="carousel-btn" data-act="next" aria-label="الشهادة التالية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+      <div class="wb-thumbs" data-thumbs aria-label="اختيار شهادة"></div>
+    </div>
+    <p class="proof-note">اضغط على أي شهادة لتكبيرها وقراءتها بوضوح</p>
+    <div class="section-cta reveal"><a class="btn btn-primary" href="#register" data-reg>أريد استعادة السيطرة على هاتفي</a></div>
+  </div>
+</section>
+
+<section class="section" id="audience">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">هل يناسبك؟</div><h2>هذا التحدي مناسب لك إذا كنت</h2></div>
+    <div class="audience">
+      <div class="audience-item reveal">تشعر أن هاتفك يأخذ من وقتك أكثر مما تريد.</div>
+      <div class="audience-item reveal">تريد استعادة التركيز والهدوء.</div>
+      <div class="audience-item reveal">تستخدم الهاتف للعمل، لكنك تجد نفسك تنزلق إلى التصفح غير المقصود.</div>
+      <div class="audience-item reveal">جربت تقليل استخدام الهاتف ولم تستطع الاستمرار.</div>
+      <div class="audience-item reveal">تريد علاقة أكثر توازنًا مع مواقع التواصل.</div>
+      <div class="audience-item reveal">تريد أن تستعيد وقتًا للقراءة، العمل، العائلة، الهوايات أو نفسك.</div>
+    </div>
+    <div class="section-cta reveal"><a class="btn btn-primary" href="#register" data-reg>أريد استعادة السيطرة على هاتفي</a></div>
+  </div>
+</section>
+
+<section class="section dark" id="journey">
+  <div class="wave top" aria-hidden="true"></div>
+  <div class="container" style="padding-top:20px">
+    <div class="section-head reveal"><div class="kicker">رحلة التحرر الرقمي</div><h2>4 مراحل · 15 يومًا</h2><p>كل مرحلة تبني على التي قبلها، حتى لا يكون التغيير مجرد تقليل لوقت الشاشة، وإنما إعادة بناء لطريقة تعاملك معها.</p></div>
+    <div class="stages">
+      <article class="stage reveal"><div class="stage-num">المرحلة الأولى</div><h3>فهم المشكلة</h3><div class="days">الأيام 1–3</div><p>ستبدأ بمراقبة علاقتك بالهاتف، واكتشاف أنماط الاستخدام التلقائي، وفهم ما الذي يدفعك إلى اللجوء للشاشة مرة بعد أخرى.</p><div class="goal"><b>الهدف:</b> أن ترى علاقتك بالشاشات بوضوح.</div></article>
+      <article class="stage reveal"><div class="stage-num">المرحلة الثانية</div><h3>التحرر من القيود</h3><div class="days">الأيام 4–7</div><p>تنظيف بيئتك الرقمية، وتقليل مصادر التشتت، ووضع مسافة بينك وبين الاستخدام التلقائي.</p><div class="goal"><b>الهدف:</b> استعادة مساحة من الوقت والانتباه.</div></article>
+      <article class="stage reveal"><div class="stage-num">المرحلة الثالثة</div><h3>بناء البدائل</h3><div class="days">الأيام 8–11</div><p>إعادة اكتشاف القراءة، والعمل العميق، والهوايات، والعلاقات، والحركة، والوقت الهادئ مع نفسك.</p><div class="goal"><b>الهدف:</b> أن يصبح لديك شيء يستحق انتباهك.</div></article>
+      <article class="stage reveal"><div class="stage-num">المرحلة الرابعة</div><h3>رسم طريق الاستمرار</h3><div class="days">الأيام 12–15</div><p>مراجعة ما تعلمته، وتحديد ما يناسب حياتك، ووضع قواعد وممارسات تساعدك على الحفاظ على علاقتك الجديدة بالشاشات.</p><div class="goal"><b>الهدف:</b> الحفاظ على انتباهك في حياتك اليومية.</div></article>
+    </div>
+    <div class="section-cta reveal"><a class="btn btn-primary" href="#register" data-reg>أريد استعادة السيطرة على هاتفي</a></div>
+  </div>
+  <div class="wave bottom" aria-hidden="true"></div>
+</section>
+
+<section class="section" id="transformation">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">التحول</div><h2>من الاستخدام التلقائي... إلى الاستخدام الواعي</h2><p>خلال هذه الرحلة ستبدأ في استعادة أشياء لا تُقاس فقط بعدد الساعات التي قضيتها أمام الشاشة.</p></div>
+    <div class="transformation">
+      <div class="transform reveal"><div aria-hidden="true" class="icon">👁</div><h3>انتباهك</h3><p>بدل أن تتركه ينتقل من شاشة إلى أخرى.</p></div>
+      <div class="transform reveal"><div aria-hidden="true" class="icon">🎯</div><h3>تركيزك</h3><p>والقدرة على البقاء مع مهمة واحدة لفترة أطول.</p></div>
+      <div class="transform reveal"><div aria-hidden="true" class="icon">⏳</div><h3>وقتك</h3><p>وتوجيهه نحو العمل، القراءة، العلاقات، والهوايات.</p></div>
+      <div class="transform reveal"><div aria-hidden="true" class="icon">🤝</div><h3>حضورك</h3><p>لتكون موجودًا فعلًا مع من حولك ومع ما تفعله.</p></div>
+      <div class="transform reveal"><div aria-hidden="true" class="icon">✋</div><h3>قدرتك على الاختيار</h3><p>فتصبح الشاشات أداة تستخدمها، لا شيئًا يقرر متى تمنحه انتباهك.</p></div>
+    </div>
+    <div class="section-cta reveal"><a class="btn btn-primary" href="#register" data-reg>أريد استعادة السيطرة على هاتفي</a></div>
+  </div>
+</section>
+
+<section class="section dark" id="workbook">
+  <div class="wave top" aria-hidden="true"></div>
+  <div class="container" style="padding-top:20px">
+    <div class="workbook">
+      <div class="book-wrap reveal">
+        <div class="book-kicker">رفيق الرحلة</div>
+        <div class="book-shadow"></div>
+        <button class="book-btn" type="button" data-lb="book" data-caption="غلاف دفتر المشارك" aria-label="تكبير غلاف دفتر المشارك"><img class="book" alt="غلاف دفتر المشارك لتحدي التحرر الرقمي" src="/assets/images/image-18.webp" width="1086" height="1536" loading="lazy" decoding="async"></button>
+        <div class="book-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg> اضغط على الدفتر للتكبير</div>
+      </div>
+      <div class="workbook-copy reveal">
+        <h2>رحلتك لا تبقى داخل الشاشة</h2>
+        <p>دفتر المشارك هو رفيقك طوال الـ15 يومًا. يحتوي على التمارين والأسئلة والتحديات ومساحات مخصصة لكتابة أفكارك وملاحظاتك ومتابعة تقدمك.</p>
+        <p class="tagline">ستتعلم، تفكر، تكتب، ثم تطبق.</p>
+      </div>
+    </div>
+
+    <div class="wb-gallery reveal" id="wb-gallery">
+      <div class="wb-head">
+        <div><div class="wb-eyebrow">نظرة من الداخل</div><h3>تصفّح دفتر المشارك</h3><p>صور حقيقية للدفتر كما استخدمه المشاركون، من صفحات التمارين إلى التتبع. مرّر بإصبعك، أو اضغط على الصفحة لتكبيرها.</p></div>
+      </div>
+      <div class="wb-track" id="wb-track" tabindex="0" role="region" aria-roledescription="معرض" aria-label="صفحات دفتر المشارك">
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 1" aria-label="تكبير صفحة 1"><img loading="lazy" decoding="async" src="/assets/images/image-19.webp" width="960" height="1280" alt="صفحة 1 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>01 / 10</b></figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 2" aria-label="تكبير صفحة 2"><img loading="lazy" decoding="async" src="/assets/images/image-20.webp" width="1280" height="720" alt="صفحة 2 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>02 / 10</b></figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 3" aria-label="تكبير صفحة 3"><img loading="lazy" decoding="async" src="/assets/images/image-21.webp" width="960" height="1280" alt="صفحة 3 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>03 / 10</b></figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 4" aria-label="تكبير صفحة 4"><img loading="lazy" decoding="async" src="/assets/images/image-22.webp" width="720" height="1280" alt="صفحة 4 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>04 / 10</b></figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 5" aria-label="تكبير صفحة 5"><img loading="lazy" decoding="async" src="/assets/images/image-23.webp" width="895" height="1280" alt="صفحة 5 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>05 / 10</b></figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 6" aria-label="تكبير صفحة 6"><img loading="lazy" decoding="async" src="/assets/images/image-24.webp" width="964" height="1280" alt="صفحة 6 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>06 / 10</b></figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 7" aria-label="تكبير صفحة 7"><img loading="lazy" decoding="async" src="/assets/images/image-25.webp" width="836" height="934" alt="صفحة 7 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>07 / 10</b></figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 8" aria-label="تكبير صفحة 8"><img loading="lazy" decoding="async" src="/assets/images/image-26.webp" width="960" height="1280" alt="صفحة 8 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>08 / 10</b></figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 9" aria-label="تكبير صفحة 9"><img loading="lazy" decoding="async" src="/assets/images/image-27.webp" width="720" height="1280" alt="صفحة 9 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>09 / 10</b></figcaption></figure>
+        <figure class="page-slide"><button class="page-media" type="button" data-lb="book" data-caption="من صفحات دفتر المشارك · صفحة 10" aria-label="تكبير صفحة 10"><img loading="lazy" decoding="async" src="/assets/images/image-28.webp" width="720" height="1280" alt="صفحة 10 من دفتر المشارك في تحدي التحرر الرقمي"></button><figcaption><span>من صفحات الدفتر</span><b>10 / 10</b></figcaption></figure>
+        </div>
+      <div class="wb-controls">
+        <button type="button" class="carousel-btn" data-act="prev" aria-label="الصفحة السابقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" transform="scale(-1 1) translate(-24 0)"/></svg></button>
+        <div class="wb-progress" aria-hidden="true"><i data-bar></i></div>
+        <button type="button" class="carousel-btn" data-act="next" aria-label="الصفحة التالية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+      <div class="wb-thumbs" data-thumbs aria-label="اختيار صفحة"></div>
+    </div>
+
+    <div class="section-cta reveal"><a class="btn btn-primary" href="#register" data-reg>أريد استعادة السيطرة على هاتفي</a></div>
+  </div>
+  <div class="wave bottom" aria-hidden="true"></div>
+</section>
+
+<section class="section" id="included">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">ماذا ستحصل عليه؟</div><h2>الانضمام لتحدي التحرر الرقمي يشمل</h2></div>
+    <div class="included">
+      <article class="include reveal"><div class="include-icon">15</div><div class="include-title">الوصول إلى التحدي</div><div class="include-text">برنامج عملي لمدة 15 يومًا، ويبقى المحتوى متاحًا لك بعد انتهاء الرحلة.</div></article>
+      <article class="include reveal"><div class="include-icon">✎</div><div class="include-title">15 تمرينًا يوميًا</div><div class="include-text">تمارين عملية تساعدك على فهم علاقتك بالشاشات وتغييرها.</div></article>
+      <article class="include reveal"><div class="include-icon">✓</div><div class="include-title">15 تحديًا عمليًا</div><div class="include-text">خطوات يومية لتطبيق ما تتعلمه خارج الشاشة.</div></article>
+      <article class="include reveal"><div class="include-icon">▤</div><div class="include-title">4 محاضرات مسجلة</div><div class="include-text">محتوى مسجل يشرح لك أهم الأفكار التي تحتاجها خلال الرحلة.</div></article>
+      <article class="include reveal"><div class="include-icon">●</div><div class="include-title">بثوث مباشرة</div><div class="include-text">بثوث مباشرة مسجلة يمكنك الرجوع إليها لاحقًا.</div></article>
+      <article class="include reveal"><div class="include-icon">▣</div><div class="include-title">دفتر المشارك</div><div class="include-text">دفتر قابل للطباعة لتدوين إجاباتك وملاحظاتك ومتابعة إنجازاتك.</div></article>
+      <article class="include reveal"><div class="include-icon">↗</div><div class="include-title">نظام متابعة التقدم</div><div class="include-text">لمتابعة التزامك وتقدمك يومًا بعد يوم.</div></article>
+      <article class="include reveal"><div class="include-icon">◎</div><div class="include-title">مجتمع التحرر الرقمي</div><div class="include-text">انضمام إلى مجتمع المشاركين من الدفعات السابقة دون رسوم إضافية، لمساندة الاستمرار بعد التحدي.</div></article>
+      <article class="include reveal"><div class="include-icon">◌</div><div class="include-title">متابعة وإجابة عن الأسئلة</div><div class="include-text">متابعة إنجازاتك والرد عن أسئلتك واستفساراتك خلال الرحلة.</div></article>
+    </div>
+    <div class="section-cta reveal"><a class="btn btn-primary" href="#register" data-reg>أريد استعادة السيطرة على هاتفي</a></div>
+  </div>
+</section>
+
+<section class="section dark" id="about">
+  <div class="wave top" aria-hidden="true"></div>
+  <div class="container" style="padding-top:20px">
+    <div class="about">
+      <div class="portrait-frame reveal"><img class="portrait" alt="د. عبد المجيد قاسم الشيخ بالحاج" src="/assets/images/image-29.webp" width="1152" height="1536" loading="lazy" decoding="async"></div>
+      <div class="about-copy reveal">
+        <div class="kicker">من أنا؟</div>
+        <div class="about-name">د. عبد المجيد قاسم الشيخ بالحاج</div>
+        <h2>طورت هذا التحدي ليكون تجربة عملية، خطوة بخطوة.</h2>
+        <p>دكتور في الطب العام، مهتم بالإدمانات السلوكية، وبناء العادات، وتأثير الشاشات والعالم الرقمي.</p>
+        <p>مؤلف لكتابين: «المخدر المرئي» و«مرشد حول إدمان المخدرات للمربين»، وقدمت في هذا المجال محاضرات ودورات لمختلف الفئات.</p>
+        <p>من خلال عملي ومتابعتي لمشكلة الاستخدام المفرط للشاشات، طورت تحدي التحرر الرقمي ليكون تجربة عملية تساعد على فهم المشكلة والتعامل معها خطوة بخطوة.</p>
+        <div class="books"><span class="book-tag">المخدر المرئي</span><span class="book-tag">مرشد حول إدمان المخدرات للمربين</span></div>
+      </div>
+    </div>
+    <div class="section-cta reveal"><a class="btn btn-primary" href="#register" data-reg>أريد استعادة السيطرة على هاتفي</a></div>
+  </div>
+  <div class="wave bottom" aria-hidden="true"></div>
+</section>
+
+<section class="section pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">استثمار في انتباهك ووقتك</div><h2>اختر طريقة اشتراكك</h2><p>ابدأ وحدك، أو ادعُ شخصًا يشاركك رحلة التحرر الرقمي.</p></div>
+    <div class="pricing-grid">
+      <article class="price-box group-price reveal">
+        <div class="group-ribbon">عرض الاشتراك الجماعي</div>
+        <div class="price-label">اشتركوا معًا</div>
+        <div class="subscription-label">شخصان أو أكثر · سعر الفرد</div>
+        <div class="subscription-price">2900 <small>دج</small></div>
+        <div class="old-price" aria-label="السعر الأصلي 3500 دج"><s>3500 دج</s></div>
+        <div class="saving-note">وفّر 600 دج لكل شخص</div>
+        <ul class="price-features"><li>السعر المخفّض عند تسجيل شخصين أو أكثر معًا</li><li>يحصل كل مشارك على كامل محتوى التحدي</li><li>يمكنكما تشجيع بعضكما على الالتزام والاستمرار</li><li>ضمان استعادة سعر الاشتراك كاملًا (بعد الحضور للنهاية)</li></ul>
+        <div class="group-note">يمكن لكل شخص التسجيل في استمارته الخاصة باسمه، مع ذكر اسم رفيقه في الاستمارة.</div>
+        <a class="btn btn-primary" href="#register" data-reg>نريد الاشتراك معًا</a>
+        <p class="price-micro">السعر 2900 دج للفرد عند التسجيل ضمن مجموعة من شخصين أو أكثر.</p>
+      </article>
+      <article class="price-box reveal">
+        <div class="price-label">الاشتراك الفردي</div>
+        <div class="subscription-label">شخص واحد</div>
+        <div class="subscription-price">3500 <small>دج</small></div>
+        <ul class="price-features"><li>كامل محتوى تحدي الـ15 يومًا</li><li>التمارين والتحديات والمحاضرات والبثوث</li><li>دفتر المشارك ومتابعة التقدم</li><li>الانضمام إلى مجتمع المشاركين دون رسوم إضافية</li><li>ضمان استعادة سعر الاشتراك كاملًا (بعد الحضور للنهاية)</li></ul>
+        <a class="btn btn-primary" href="#register" data-reg>أريد التسجيل في التحدي</a>
+        <p class="price-micro">بعد التسجيل ستجد تفاصيل الدفع في الاستمارة.</p>
+      </article>
+    </div>
+    <div class="guarantee reveal">
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></svg>
+      <div><h3>ضمان استعادة سعر الاشتراك</h3><p>إذا دخلت التحدي وحضرته للنهاية ولم تستفد منه، فلك الحق في استعادة سعر الاشتراك كاملًا.</p></div>
+    </div>
+    <div class="steps-box" id="how">
+      <h3 class="reveal"><small>كيف أسجل؟</small>ثلاث خطوات فقط</h3>
+      <ol class="how-steps">
+        <li class="reveal"><div class="n">1</div><b>سجّل في الاستمارة</b><p>املأ بياناتك واختر نوع اشتراكك: فردي أو جماعي.</p></li>
+        <li class="reveal"><div class="n">2</div><b>ادفع عبر بريدي موب</b><p>تفاصيل الدفع موجودة بوضوح في الاستمارة.</p></li>
+        <li class="reveal"><div class="n">3</div><b>أرسل رسالة تأكيد على Telegram</b><p>لتصلك رسالة التأكيد ورابط الانضمام إلى التحدي.</p></li>
+      </ol>
+      <div class="section-cta reveal" style="margin-top:28px"><a class="btn btn-primary" href="#register" data-reg>سجّل الآن</a></div>
+      <div class="seats-note"><span class="seats-dot"></span>المقاعد محدودة في كل دفعة</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="padding-top:35px">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">قبل أن تقرر</div><h2>أسئلة قد تدور في ذهنك</h2></div>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>كيف تتم المشاركة في التحدي؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>التحدي أونلاين بالكامل عبر Telegram. تصلك يوميًا رسالة تتضمن تمرين اليوم وتحديه، وقد تتضمن محاضرة أو بثًا مباشرًا أو نشاطًا آخر. تنجز الأنشطة في الوقت الذي يناسبك، وتثبت إنجازك بالتعليق على المنشور المخصص.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>كم من الوقت أحتاج يوميًا؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>يحتاج تنفيذ التمارين والتحديات ومتابعة محتوى اليوم عادةً إلى نحو 15–30 دقيقة، وقد تختلف المدة من يوم لآخر ومن شخص لآخر.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>هل يجب أن أحذف جميع تطبيقات التواصل؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>لا تتخذ قرار الحذف لمجرد الحذف. يركز التحدي على فهم نمط استخدامك والتمييز بين الاستخدام المقصود والتصفح التلقائي، ثم اتخاذ قرارات تناسب احتياجاتك وأهدافك.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>أحتاج إلى WhatsApp للعمل. هل يناسبني التحدي؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>نعم، فوجود استخدام ضروري للعمل أو الدراسة لا يعني أنك لا تستطيع تحسين علاقتك بالهاتف. الفكرة هي تقليل الاستخدام غير المقصود وتنظيم الأوقات التي تفتح فيها التطبيقات.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>هل الحذف مؤقت أم دائم؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>لا يفرض التحدي قاعدة واحدة تناسب الجميع. ستتعلم تقييم التطبيقات والعادات التي تشتت انتباهك، وتحديد ما تحتاج إلى إيقافه أو تقليله أو تنظيمه بحسب احتياجك.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>هل مشاركتي ونتائجي خاصة؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>تدوّن إجابات التمارين في دفتر المشارك الخاص بك، ولا تحتاج إلى إرسال معلومات شخصية. المشاركة في مجموعة النقاش اختيارية؛ وإذا كتبت فيها أو شاركت إنجازك، فسيظهر ذلك لأعضاء المجموعة. وتظل إعدادات ظهور حسابك خاضعة لإعدادات الخصوصية في Telegram.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>هل يمكنني مشاهدة البثوث إذا لم أحضر مباشرة؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>نعم، تُسجّل البثوث المباشرة وتبقى متاحة للمشاركين للرجوع إليها لاحقًا.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>هل يبقى المحتوى متاحًا بعد انتهاء التحدي؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>نعم، يبقى محتوى التحدي متاحًا لك بعد انتهاء الأيام الخمسة عشر.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>ماذا يحدث بعد اليوم الخامس عشر؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>ينضم المشاركون إلى مجتمع يضم أفرادًا من الدفعات السابقة، دون رسوم إضافية، مع خطة في نهاية التحدي تساعد على استدامة الأثر.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>هل يمكنني استعادة المبلغ إذا لم أستفد؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>نعم. إذا دخلت التحدي وحضرته للنهاية ولم تستفد منه، فلك الحق في استعادة سعر الاشتراك كاملًا.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>هل يمكنني التسجيل مع شخص أو أكثر بسعر أقل؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>نعم. عند التسجيل ضمن مجموعة من شخصين أو أكثر، يصبح السعر 2900 دج للفرد بدلًا من 3500 دج للفرد الواحد. يسجّل كل شخص في استمارته الخاصة باسمه، مع ذكر اسم رفيقه في الاستمارة.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>كيف أسجل وأدفع؟</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a"><p>اضغط على زر التسجيل للانتقال إلى استمارة Google التي تتضمن معلومات الاشتراك وطرق الدفع عبر بريدي موب. بعد الدفع، أرسل رسالة عبر Telegram لتصلك رسالة التأكيد ورابط الانضمام.</p></div></div>
+
+    </div>
+    <div class="section-cta reveal"><a class="btn btn-primary" href="#register" data-reg>أريد استعادة السيطرة على هاتفي</a></div>
+  </div>
+</section>
+
+<section class="final" id="start">
+  <div class="wave top" aria-hidden="true"></div>
+  <div class="container reveal">
+    <h2>استعد انتباهك لما يستحقه</h2>
+    <p>هناك أفكار تحتاج إلى تركيز. وأعمال تحتاج إلى حضور كامل. وأشخاص يستحقون أن تكون معهم دون أن يكون جزء من انتباهك في مكان آخر.</p>
+    <p>استعد قدرتك على العمل بعمق، والعيش بحضور، واختيار أين يذهب انتباهك.</p>
+    <a class="btn btn-primary" href="#register" data-reg>ابدأ رحلة التحرر الرقمي خلال 15 يومًا</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <img alt="تحدي التحرر الرقمي" src="/assets/images/image-30.webp" width="130" height="130" loading="lazy" decoding="async">
+  <div>تحدي التحرر الرقمي · 15 يومًا لاستعادة انتباهك</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل" hidden>
+  <div class="lb-bar">
+    <div class="lb-tools">
+      <button type="button" class="lb-btn" id="lb-close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> إغلاق</button>
+      <button type="button" class="lb-btn" id="lb-zoom" aria-pressed="false">تكبير</button>
+    </div>
+    <span class="lb-count" id="lb-count" aria-live="polite"></span>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="السابق"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" transform="scale(-1 1) translate(-24 0)"/></svg></button>
+    <img id="lb-img" alt="">
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="التالي"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </div>
+  <p class="lb-caption" id="lb-caption"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* reading progress */
+  var bar=$('#progress'),tick=false;
+  function onScroll(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){
+      var h=root.scrollHeight-window.innerHeight;
+      bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+      tick=false;
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* reveal with stagger + pause decorative animation when off-screen */
+  $$('.reveal').forEach(function(el){
+    var sibs=$$(':scope > .reveal',el.parentElement);
+    var i=sibs.indexOf(el);
+    el.style.setProperty('--d',Math.min(i<0?0:i,6)*90+'ms');
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+    $$('.reveal').forEach(function(el){io.observe(el)});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in-view',e.isIntersecting)})},{rootMargin:'120px 0px'});
+    $$('.section,.hero,.final').forEach(function(el){io2.observe(el)});
+  }else{
+    $$('.reveal').forEach(function(el){el.classList.add('visible')});
+  }
+
+  /* nav menu */
+  var menu=$('.section-menu');
+  if(menu){
+    $$('a',menu).forEach(function(a){a.addEventListener('click',function(){menu.removeAttribute('open')})});
+    document.addEventListener('click',function(e){if(menu.open&&!menu.contains(e.target))menu.removeAttribute('open')});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')menu.removeAttribute('open')});
+  }
+
+  /* FAQ */
+  var items=$$('.faq-item');
+  items.forEach(function(item){
+    var btn=$('.faq-q',item),ans=$('.faq-a',item);
+    btn.addEventListener('click',function(){
+      var open=!item.classList.contains('open');
+      items.forEach(function(o){
+        if(o!==item&&o.classList.contains('open')){o.classList.remove('open');$('.faq-a',o).style.maxHeight='0px';$('.faq-q',o).setAttribute('aria-expanded','false')}
+      });
+      item.classList.toggle('open',open);
+      ans.style.maxHeight=open?ans.scrollHeight+'px':'0px';
+      btn.setAttribute('aria-expanded',String(open));
+    });
+  });
+  addEventListener('resize',function(){$$('.faq-item.open .faq-a').forEach(function(a){a.style.maxHeight=a.scrollHeight+'px'})});
+
+  /* ---------- carousel helpers (direction-agnostic: works in RTL) ---------- */
+  function cdelta(track,el){var t=track.getBoundingClientRect(),r=el.getBoundingClientRect();return (r.left+r.width/2)-(t.left+t.width/2)}
+  function nearest(track){
+    var s=Array.prototype.slice.call(track.children),best=0,bd=1e9;
+    s.forEach(function(el,i){var d=Math.abs(cdelta(track,el));if(d<bd){bd=d;best=i}});
+    return best;
+  }
+  function goTo(track,i){
+    var s=track.children;i=Math.max(0,Math.min(s.length-1,i));
+    track.scrollBy({left:cdelta(track,s[i]),behavior:reduce?'auto':'smooth'});
+  }
+  function watch(track,cb){
+    var raf;
+    track.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){cb(nearest(track))})},{passive:true});
+    window.addEventListener('resize',function(){cb(nearest(track))});
+    cb(nearest(track));
+  }
+  function keys(track){
+    track.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'){e.preventDefault();goTo(track,nearest(track)+1)}
+      if(e.key==='ArrowRight'){e.preventDefault();goTo(track,nearest(track)-1)}
+    });
+  }
+  function pad(n){return n<10?'0'+n:''+n}
+
+  /* Count-up animation for proof statistics */
+  (function(){
+    var counters=Array.prototype.slice.call(document.querySelectorAll('.count-up[data-target]'));
+    if(!counters.length)return;
+    function animate(el){
+      if(el.dataset.counted==='true')return;el.dataset.counted='true';
+      var target=parseInt(el.getAttribute('data-target'),10)||0;
+      var prefix=el.getAttribute('data-prefix')||'';
+      var duration=1300,start=0,t0=0;
+      function frame(now){if(!t0)t0=now;var p=Math.min(1,(now-t0)/duration);var eased=1-Math.pow(1-p,3);el.textContent=prefix+Math.round(start+(target-start)*eased);if(p<1)requestAnimationFrame(frame);else el.textContent=prefix+target;}
+      requestAnimationFrame(frame);
+    }
+    if('IntersectionObserver' in window){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){animate(e.target);obs.unobserve(e.target);}})},{threshold:.35});counters.forEach(function(el){obs.observe(el);});}
+    else counters.forEach(animate);
+  })();
+
+  /* galleries (testimonials + workbook share the same behaviour) */
+  function initGallery(gal,track){
+    var slides=Array.prototype.slice.call(track.children),n=slides.length;
+    var pbar=$('[data-bar]',gal),thumbs=$('[data-thumbs]',gal);
+    var gprev=$('[data-act=prev]',gal),gnext=$('[data-act=next]',gal);
+    var tbtns=slides.map(function(s,i){
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','الانتقال إلى الصورة '+(i+1));
+      var im=document.createElement('img');im.src=$('img',s).src;im.alt='';im.loading='lazy';im.decoding='async';b.appendChild(im);
+      b.addEventListener('click',function(){goTo(track,i)});thumbs.appendChild(b);return b;
+    });
+    gprev.addEventListener('click',function(){goTo(track,nearest(track)-1)});
+    gnext.addEventListener('click',function(){goTo(track,nearest(track)+1)});
+    keys(track);
+    var last=-1;
+    watch(track,function(i){
+      if(i===last)return;last=i;
+      slides.forEach(function(s,k){s.classList.toggle('is-active',k===i)});
+      tbtns.forEach(function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+      pbar.style.transform='scaleX('+((i+1)/n)+')';
+      gprev.disabled=i===0;gnext.disabled=i===n-1;
+      var tb=tbtns[i];if(tb&&thumbs.scrollWidth>thumbs.clientWidth){
+        var t=thumbs.getBoundingClientRect(),r=tb.getBoundingClientRect();
+        thumbs.scrollBy({left:(r.left+r.width/2)-(t.left+t.width/2),behavior:reduce?'auto':'smooth'});
+      }
+    });
+  }
+  var pg1=$('#proof-gallery'),wg1=$('#wb-gallery');
+  if(pg1)initGallery(pg1,$('#proof-track'));
+  if(wg1)initGallery(wg1,$('#wb-track'));
+
+  /* ---------- lightbox ---------- */
+  var lb=$('#lb'),limg=$('#lb-img'),lcap=$('#lb-caption'),lcount=$('#lb-count'),lzoom=$('#lb-zoom'),lstage=$('#lb-stage');
+  var group=[],gi=0,opener=null;
+  function show(i){
+    gi=(i+group.length)%group.length;
+    var t=group[gi],im=$('img',t);
+    limg.src=im.src;limg.alt=im.alt||'';
+    lcap.textContent=t.getAttribute('data-caption')||'';
+    lcount.textContent=(gi+1)+' / '+group.length;
+    setZoom(false);lstage.scrollTop=0;
+  }
+  function setZoom(z){
+    lb.classList.toggle('zoomed',z);
+    lzoom.textContent=z?'تصغير':'تكبير';
+    lzoom.setAttribute('aria-pressed',String(z));
+    if(z){lstage.scrollLeft=0;lstage.scrollTop=0}
+  }
+  function openLb(el){
+    var g=el.getAttribute('data-lb');
+    group=$$('[data-lb="'+g+'"]');gi=group.indexOf(el);opener=el;
+    lb.hidden=false;document.body.classList.add('lb-open');
+    show(gi);$('#lb-close').focus();
+  }
+  function closeLb(){
+    lb.hidden=true;document.body.classList.remove('lb-open');limg.removeAttribute('src');
+    if(opener)opener.focus();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-lb]');
+    if(t){openLb(t)}
+  });
+  $('#lb-close').addEventListener('click',closeLb);
+  $('#lb-prev').addEventListener('click',function(){show(gi-1)});
+  $('#lb-next').addEventListener('click',function(){show(gi+1)});
+  lzoom.addEventListener('click',function(){setZoom(!lb.classList.contains('zoomed'))});
+  limg.addEventListener('click',function(){setZoom(!lb.classList.contains('zoomed'))});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===lstage)closeLb()});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')closeLb();
+    else if(e.key==='ArrowLeft')show(gi+1);
+    else if(e.key==='ArrowRight')show(gi-1);
+    else if(e.key==='Tab'){
+      var f=$$('button',lb).filter(function(b){return b.offsetParent!==null});
+      if(!f.length)return;
+      var a=document.activeElement,first=f[0],lastb=f[f.length-1];
+      if(e.shiftKey&&a===first){e.preventDefault();lastb.focus()}
+      else if(!e.shiftKey&&a===lastb){e.preventDefault();first.focus()}
+    }
+  });
+  /* swipe between images (RTL: swipe right = next) */
+  var sx=null,sy=null;
+  lstage.addEventListener('touchstart',function(e){if(lb.classList.contains('zoomed')||e.touches.length>1){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  lstage.addEventListener('touchend',function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)show(dx>0?gi+1:gi-1);
+  },{passive:true});
+})();
+</script>
+<script>
+/* countdown to 01 Jan 2027, 00:00 Algeria time (UTC+1). Card + hero promise hide once the date passes. */
+(function(){
+  var target=new Date('2027-01-01T00:00:00+01:00').getTime();
+  var box=document.getElementById('next-cohort'),promise=document.getElementById('hero-promise');if(!box)return;
+  var d=document.getElementById('cd-days'),h=document.getElementById('cd-hours'),m=document.getElementById('cd-mins'),s=document.getElementById('cd-secs'),sr=document.getElementById('cd-sr');
+  function pad(n){return n<10?'0'+n:''+n}
+  var lastMin=-1;
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){box.hidden=true;if(promise)promise.hidden=true;return false}
+    var days=Math.floor(diff/864e5),hours=Math.floor(diff%864e5/36e5),mins=Math.floor(diff%36e5/6e4),secs=Math.floor(diff%6e4/1e3);
+    d.textContent=pad(days);h.textContent=pad(hours);m.textContent=pad(mins);s.textContent=pad(secs);
+    if(mins!==lastMin){lastMin=mins;sr.textContent='المتبقي على انطلاق الدفعة: '+days+' يوم و'+hours+' ساعة و'+mins+' دقيقة'}
+    box.hidden=false;return true;
+  }
+  if(tick()){var t=setInterval(function(){if(!tick())clearInterval(t)},1000)}
+})();
+</script>
+<script>
+/* hero sparks (skipped for reduced motion) */
+(function(){
+  var fx=document.getElementById('hero-fx');
+  if(!fx||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var n=window.innerWidth<760?12:22;
+  for(var i=0;i<n;i++){
+    var s=document.createElement('i'),z=3+Math.random()*5;
+    s.className='spark';
+    s.style.cssText='left:'+(Math.random()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;animation-duration:'+(9+Math.random()*12).toFixed(1)+'s;animation-delay:-'+(Math.random()*18).toFixed(1)+'s;--dx:'+((Math.random()-.5)*90).toFixed(0)+'px';
+    fx.appendChild(s);
+  }
+})();
+</script>
+
+<dialog class="rg" id="reg" aria-labelledby="reg-title">
+  <div class="rg-scroll" id="reg-scroll">
+    <div class="rg-card">
+      <button class="rg-x" type="button" id="reg-x" aria-label="إغلاق">&times;</button>
+      <div id="reg-formview">
+        <h2 id="reg-title">سجّل في تحدي التحرر الرقمي</h2>
+        <form id="reg-form" novalidate autocomplete="on">
+          <div class="rg-f"><label for="rg-email">البريد الإلكتروني</label><input class="ltr" type="email" id="rg-email" name="email" autocomplete="email" inputmode="email" required></div>
+          <div class="rg-f"><label for="rg-name">الاسم الكامل</label><input type="text" id="rg-name" name="name" autocomplete="name" required></div>
+          <div class="rg-f"><label for="rg-phone">رقم الهاتف</label><input class="ltr" type="tel" id="rg-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="05 55 00 00 00" required></div>
+          <div class="rg-f"><label for="rg-tg">اسم مستخدم تيليجرام</label><input class="ltr" type="text" id="rg-tg" name="telegram" placeholder="@username" autocapitalize="off" autocorrect="off" spellcheck="false" required><div class="rg-hint">يبدأ بـ @ ويتكوّن من حروف لاتينية وأرقام و _ فقط. انسخه من تيليجرام (الإعدادات ثم اسم المستخدم) حتى نتواصل معك بدقة.</div>
+            <div class="tg-purpose">📲 <strong>التحدي بالكامل على تيليجرام</strong>؛ لذلك نطلب اسم المستخدم حتى نتمكن من إضافتك والتواصل معك خلال التحدي.</div>
+            <div class="tg-help-shot" id="tg-help-shot" hidden role="img" aria-label="مثال توضيحي لمكان اسم المستخدم داخل إعدادات تيليجرام"><div class="tg-shot-top"><span>‹</span><strong>الإعدادات</strong><span>⋮</span></div><div class="tg-shot-profile"><div class="tg-avatar">م</div><div><strong>اسمك في تيليجرام</strong><small>الحساب الشخصي</small></div></div><div class="tg-shot-row"><span class="tg-shot-icon">✎</span><div><small>اسم المستخدم</small><b dir="ltr">@your_username</b></div><span class="tg-shot-arrow">›</span></div><div class="tg-shot-highlight">انسخ اسم المستخدم الذي يبدأ بـ @</div><div class="tg-shot-caption">صورة توضيحية — قد يختلف شكل التطبيق قليلًا حسب جهازك.</div></div>
+            <div class="tg-support">تواجه مشكلة في فتح حسابك على تيليجرام؟ <a href="https://www.instagram.com/abdelmadjid.chikh.baelhadj/" target="_blank" rel="noopener noreferrer">تواصل معي عبر إنستغرام للمساعدة</a>.</div>
+          </div>
+          <div class="rg-f"><span class="rg-l">نوع الاشتراك</span>
+            <div class="rg-opts" role="radiogroup">
+              <label class="rg-opt"><input type="radio" name="plan" value="جماعي"><span>جماعي (شخصان فأكثر)<small>2900 دج للشخص الواحد</small></span></label>
+              <label class="rg-opt"><input type="radio" name="plan" value="فردي"><span>فردي<small>3500 دج</small></span></label>
+            </div>
+          </div>
+          <div class="rg-f" id="rg-comp-wrap" hidden><label for="rg-comp">أسماء من سيشترك معك <span class="rg-required">(إجباري للاشتراك الجماعي)</span></label><textarea id="rg-comp" name="companions" placeholder="اكتب اسم كل شخص في سطر"></textarea><div class="rg-hint">يسجّل كل شخص طلبه ويدفع بنفسه، وهذا الحقل لمعرفة من اشترك معك فقط.</div></div>
+          <div class="rg-f"><label for="rg-heard">كيف سمعت عن التحدي؟</label>
+            <select id="rg-heard" name="heard" required>
+              <option value="">اختر</option>
+              <option>تيليجرام</option><option>إنستغرام</option><option>فيسبوك</option><option>البريد الإلكتروني</option><option>صديق أو قريب</option><option>محاضرة «تعفن الدماغ»</option><option value="other">أخرى</option>
+            </select>
+            <input type="text" id="rg-heard-o" name="heard_other" placeholder="اكتب هنا" style="margin-top:8px" hidden>
+          </div>
+          <p class="rg-note">بعد التسجيل مباشرة تظهر لك طريقة الدفع لتثبيت مقعدك.</p>
+          <input class="rg-hp" type="text" name="website" id="rg-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="rg-err" id="rg-err" role="alert"></p>
+          <button class="btn btn-primary rg-go" type="submit" id="rg-go">تأكيد التسجيل</button>
+        </form>
+      </div>
+      <div id="reg-okview" class="rg-ok" hidden>
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="reg-ok-title">تم تسجيل بياناتك</h2>
+        <p class="rg-sub" id="reg-ok-msg"></p>
+        <ol class="steps" aria-label="خطوات التسجيل"><li class="done"><b>1</b>سجّلت بياناتك</li><li class="now"><b>2</b>ادفع</li><li><b>3</b>أرسل الوصل</li></ol>
+        <div class="pay" id="rg-pay2" hidden></div>
+        <button class="rg-close2" type="button" id="reg-done">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+/* ---------- in-page registration -> Google Apps Script -> Google Sheet ---------- */
+var REG_CONFIG={
+  ENDPOINT:'https://script.google.com/macros/s/AKfycbzoHNgYH7pb46OqokqdtR10wFcEl5STPO4N9vDcyMF6Vwt9iDiBSH19egTYeCrAstdw4w/exec',
+  PAY:{
+    rip:'00799999002061434409',
+    ccpName:['M.CHIKH BAELHADJ ABDELMADJID BN KACEM','HAY HADJ ACHOUR','GUERRARA','GUERRARA 47004'],
+    ccp:'0020614344',ccpKey:'09',
+    tg:'https://t.me/AbdelmadjidChikhBaelhadj',tgShow:'t.me/AbdelmadjidChikhBaelhadj',
+    priceIndividual:'3500',priceGroup:'2900'
+  }
+};
+var TG_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
+function payHTML(){
+  var P=REG_CONFIG.PAY;
+  var ccpFull=P.ccpName.join('\n')+'\nCCP: '+P.ccp+' clé: '+P.ccpKey;
+  return '<div class="pay-title">تفاصيل الدفع</div>'+
+  '<div class="pay-price">فردي <b>'+P.priceIndividual+' دج</b> · جماعي <b>'+P.priceGroup+' دج</b> للشخص الواحد</div>'+
+  '<div class="pay-card"><div class="pay-h">بريدي موب <i>RIP</i></div>'+
+    '<div class="pay-row"><span class="pay-num">'+P.rip+'</span><button type="button" class="rg-copy" data-copy="'+P.rip+'">نسخ الرقم</button></div></div>'+
+  '<div class="pay-card"><div class="pay-h">حساب CCP <i>للدفع عبر مكتب البريد</i></div>'+
+    '<div class="pay-slip">'+P.ccpName.join('<br>')+'</div>'+
+    '<div class="pay-row"><span class="pay-ccp">CCP: '+P.ccp+' <span>clé: '+P.ccpKey+'</span></span><button type="button" class="rg-copy" data-copy="'+ccpFull.replace(/"/g,'&quot;').replace(/\n/g,'&#10;')+'">نسخ معلومات الحساب</button></div></div>'+
+  '<div class="pay-tg"><span class="tg-logo">'+TG_SVG+'</span>'+
+    '<div class="tg-txt"><b>ضمان حجز مقعدك يكون بدفع حقوق التسجيل</b><span>ثم أرسل وصل الدفع إلى حسابي على تيليجرام</span><small>'+P.tgShow+'</small></div>'+
+    '<a class="tg-btn" href="'+P.tg+'" target="_blank" rel="noopener">'+TG_SVG+'أرسل الوصل</a></div>';
+}
+(function(){
+  var C=REG_CONFIG,dlg=document.getElementById('reg');
+  if(!dlg)return;
+  var $=function(id){return document.getElementById(id)};
+  var form=$('reg-form'),err=$('rg-err'),go=$('rg-go'),opener=null,openedAt=0,rid='';
+  /* one-tap copy */
+  dlg.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.rg-copy');if(!b)return;
+    var t=b.getAttribute('data-copy');
+    function ok(){var o=b.textContent;b.classList.add('done');b.textContent='تم النسخ ✓';setTimeout(function(){b.classList.remove('done');b.textContent=o},1800)}
+    function legacy(){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;opacity:0;top:0';dlg.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(_){}dlg.removeChild(x)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,legacy)}else legacy();
+  });
+
+  function uid(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():('r'+Date.now().toString(36)+Math.random().toString(36).slice(2,10))}
+  function open(el){
+    opener=el||null;rid=rid||uid();openedAt=Date.now();
+    $('reg-formview').hidden=false;$('reg-okview').hidden=true;
+    err.className='rg-err';
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+    document.body.classList.add('reg-open');
+    $('reg-scroll').scrollTop=0;
+    setTimeout(function(){$('rg-email').focus({preventScroll:true})},60);
+  }
+  function close(){if(dlg.close)dlg.close();else{dlg.removeAttribute('open');document.body.classList.remove('reg-open')}}
+  dlg.addEventListener('close',function(){document.body.classList.remove('reg-open');if(opener&&opener.focus)opener.focus()});
+  $('reg-x').addEventListener('click',close);$('reg-done').addEventListener('click',close);
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===$('reg-scroll'))close()});
+
+  /* every registration button opens the dialog */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-reg]');
+    if(!a)return;
+    e.preventDefault();open(a);
+  });
+
+  /* conditional fields */
+  function planVal(){var r=form.querySelector('input[name=plan]:checked');return r?r.value:''}
+  form.addEventListener('change',function(e){
+    if(e.target.name==='plan'){var group=planVal()==='جماعي';$('rg-comp-wrap').hidden=!group;$('rg-comp').required=group;if(!group){$('rg-comp').value='';$('rg-comp').classList.remove('bad')}}
+    if(e.target.id==='rg-heard')$('rg-heard-o').hidden=e.target.value!=='other';
+  });
+
+  function bad(el,msg){
+    el.classList.add('bad');err.textContent=msg;err.className='rg-err on';
+    el.scrollIntoView({block:'center',behavior:'smooth'});
+    if(el.focus)el.focus({preventScroll:true});return false;
+  }
+  function clr(e){e.target.classList&&e.target.classList.remove('bad');err.className='rg-err'}
+  form.addEventListener('input',clr);form.addEventListener('change',clr);
+
+  function show(msgs){
+    $('reg-formview').hidden=true;$('reg-okview').hidden=false;
+    $('reg-ok-msg').textContent=msgs;$('reg-ok-title').hidden=false;
+    $('rg-pay2').innerHTML=payHTML();$('rg-pay2').hidden=false;
+    $('reg-scroll').scrollTop=0;
+  }
+
+  /* Telegram username: always starts with @, accepts a pasted t.me link */
+  function normTg(v){
+    v=String(v||'').replace(/\s+/g,'');
+    var m=v.match(/t\.me\/@?([A-Za-z0-9_]+)/i);if(m)v=m[1];
+    v=v.replace(/^@+/,'').replace(/@/g,'');
+    return v?'@'+v:'';
+  }
+  var tgi=$('rg-tg');
+  tgi.addEventListener('focus',function(){if(!tgi.value)tgi.value='@'});
+  tgi.addEventListener('input',function(){var n=normTg(tgi.value);if(tgi.value!==n&&!(tgi.value==='@'&&n===''))tgi.value=n||'@'});
+  tgi.addEventListener('blur',function(){if(tgi.value==='@')tgi.value=''});
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();err.className='rg-err';
+    Array.prototype.forEach.call(form.querySelectorAll('.bad'),function(x){x.classList.remove('bad')});
+    var f=form.elements;
+    var email=f.email.value.trim(),name=f.name.value.trim().replace(/\s+/g,' '),phone=f.phone.value.trim(),
+        tg=normTg(f.telegram.value),plan=planVal(),comp=f.companions.value.trim(),heard=f.heard.value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return bad(f.email,'تأكد من كتابة البريد الإلكتروني بشكل صحيح.');
+    if(name.length<3)return bad(f.name,'اكتب اسمك الكامل.');
+    if(!/^[+\d][\d\s().-]{7,}$/.test(phone))return bad(f.phone,'تأكد من رقم الهاتف.');
+    if(!/^@[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg)){var tgShot=$('tg-help-shot');if(tgShot)tgShot.hidden=false;return bad(f.telegram,'اسم المستخدم غير مكتوب بالشكل الصحيح. تأكد من كتابته كما يظهر في تيليجرام، أو استخدم الصورة التوضيحية أدناه لمعرفة مكانه.');}
+    if(!plan)return bad(form.querySelector('.rg-opts'),'اختر نوع الاشتراك.');
+    if(plan==='جماعي'&&!comp)return bad(f.companions,'أدخل أسماء الأشخاص الذين سيشتركون معك؛ هذا الحقل إجباري للاشتراك الجماعي.');
+    if(!heard)return bad(f.heard,'اختر كيف سمعت عن التحدي.');
+    if(heard==='other'){heard=f.heard_other.value.trim();if(!heard)return bad(f.heard_other,'اكتب كيف سمعت عن التحدي.')}
+    if(f.website.value||Date.now()-openedAt<2500){show('شكرًا لك.');return}   // bots
+    f.telegram.value=tg;
+
+    var body={id:rid,email:email,name:name,phone:phone,telegram:tg,plan:plan,companions:plan==='جماعي'?comp:'',heard:heard,ack:null,hp:f.website.value};
+    go.disabled=true;var old=go.textContent;go.textContent='جارٍ الإرسال...';
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},25000);
+    fetch(C.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow',signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        clearTimeout(tm);
+        if(j&&j.ok){rid='';form.reset();$('rg-comp-wrap').hidden=true;$('rg-comp').required=false;$('rg-heard-o').hidden=true;show('شكرًا '+name+'. بقيت خطوة واحدة لتثبيت مقعدك: ادفع حقوق التسجيل ثم أرسل الوصل.')}
+        else{go.disabled=false;go.textContent=old;err.textContent='تعذّر حفظ الطلب، تأكد من البيانات وحاول مجددًا.';err.className='rg-err on'}
+      })
+      .catch(function(){
+        clearTimeout(tm);go.disabled=false;go.textContent=old;
+        err.innerHTML='لم نتأكد من وصول طلبك. اضغط «تأكيد التسجيل» مرة أخرى (لن يُسجَّل مرتين)، وإن تكرر الخطأ راسلني على <a href="'+C.PAY.tg+'" target="_blank" rel="noopener" style="text-decoration:underline">تيليجرام</a>.';
+        err.className='rg-err on';
+      });
+  });
+})();
+</script>
+</body>
+</html>
